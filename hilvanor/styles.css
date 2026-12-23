@@ -606,7 +606,7 @@ code {
   font-family: var(--font-sans);
   font-size: 0.92rem;
 }
-.ss-error { color: #fca5a5; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 8px; padding: 0.6rem 0.8rem; font-size: 0.85rem; margin: 0; }
+.ss-error { color: #fca5a5; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 8px; padding: 0.65rem 0.85rem; font-size: 0.85rem; margin: 0; max-width: 100%; overflow-wrap: anywhere; word-break: break-word; line-height: 1.45; }
 .ss-ok { color: var(--emerald); margin: 0 0 0.6rem; font-size: 0.92rem; }
 .ss-key-box { display: flex; gap: 0.6rem; align-items: center; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.6rem 0.75rem; }
 .ss-key-box code { flex: 1; font-family: var(--font-mono); font-size: 0.82rem; color: var(--amber); word-break: break-all; }

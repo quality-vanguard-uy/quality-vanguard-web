@@ -238,7 +238,10 @@ const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
         }
       }
     } catch (err) {
-      errEl.textContent = err.message || 'No se pudo completar la solicitud. Escribinos a soporte@qualityvanguard.dev.';
+      const rawMsg = String(err?.message || '');
+      errEl.textContent = /transaction_checkout_not_enabled/i.test(rawMsg)
+        ? 'El checkout online está en activación final. Mientras tanto podés empezar tu Trial Gratis de 3 días o escribirnos a soporte@qualityvanguard.dev.'
+        : rawMsg || 'No se pudo completar la solicitud. Escribinos a soporte@qualityvanguard.dev.';
       errEl.hidden = false;
     } finally {
       submitBtn.disabled = false;
