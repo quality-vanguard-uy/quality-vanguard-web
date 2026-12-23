@@ -238,7 +238,7 @@ const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
         }
       }
     } catch (err) {
-      errEl.textContent = err.message || 'No se pudo completar la solicitud. Escribinos a quality.vanguard.uy@gmail.com.';
+      errEl.textContent = err.message || 'No se pudo completar la solicitud. Escribinos a soporte@qualityvanguard.dev.';
       errEl.hidden = false;
     } finally {
       submitBtn.disabled = false;
