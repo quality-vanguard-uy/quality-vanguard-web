@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quality Vanguard — QA Automation, Software Testing &amp; Hilvanor</title>
+  <meta name="description" content="Servicios profesionales de QA Automation, E2E &amp; API Testing, integración CI/CD y consultoría QA. Creadores de Hilvanor, plataforma de ingeniería y QA por checkpoints con Remote MCP." />
+  <meta name="keywords" content="Quality Vanguard, QA Automation, Software Testing, Playwright, Cypress, Selenium, API Testing, CI/CD Quality Gates, QA Consulting, Hilvanor, MCP Server" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Quality Vanguard — QA Automation &amp; Software Quality Engineering" />
+  <meta property="og:description" content="Ingeniería de calidad, automatización E2E/API con Playwright &amp; Cypress, pipelines CI/CD y Hilvanor MCP." />
+  <meta property="og:image" content="./logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="./logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Quality Vanguard",
+        "email": "quality.vanguard.uy@gmail.com",
+        "sameAs": ["https://www.linkedin.com/company/quality-vanguard-automation/"],
+        "description": "QA Automation, E2E & API Testing, CI/CD Quality Gates and Software Quality Consulting. Creators of Hilvanor."
+      },
+      {
+        "@type": "Service",
+        "serviceType": "QA Automation & Software Testing",
+        "provider": { "@type": "Organization", "name": "Quality Vanguard" },
+        "areaServed": "Global"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <img src="./logo.png" alt="Quality Vanguard" class="brand-logo" />
+        <span class="brand-text">Quality Vanguard</span>
+        <span class="brand-sub" data-i18n="brandSub">QA Engineering</span>
+      </a>
+      <nav class="nav" aria-label="Principal">
+        <a href="#servicios" data-i18n="navServices">Servicios</a>
+        <a href="#metodologia" data-i18n="navMethod">Metodología</a>
+        <a href="#stack" data-i18n="navStack">Stack</a>
+        <a href="./hilvanor/" class="nav-product">Hilvanor <span class="badge-new">MCP</span></a>
+        <button type="button" id="lang-toggle" class="lang-btn" aria-label="Cambiar idioma">EN</button>
+        <a href="./hilvanor/#planes" class="nav-cta" data-i18n="navCta">Probar Hilvanor →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="dot"></span>
+            <span data-i18n="heroEyebrow">Uruguay → Global · QA Automation &amp; Quality Engineering</span>
+          </div>
+          <h1 data-i18n-html="heroTitle">Calidad de software <em>medible</em>, automatizada y sin falsos verdes.</h1>
+          <p class="lead" data-i18n="heroLead">
+            Diseñamos arquitecturas de testing E2E, API y CI/CD con Playwright, Cypress y estándares POM/DRY para equipos que necesitan desplegar rápido sin romper producción.
+          </p>
+          <div class="hero-actions">
+            <a href="./hilvanor/" class="btn btn-primary" data-i18n="heroBtnProduct">Conocer Hilvanor MCP →</a>
+            <a href="#contacto" class="btn btn-ghost" data-i18n="heroBtnConsult">Consultoría QA</a>
+          </div>
+          <div class="metrics">
+            <div class="metric">
+              <strong>E2E · API · Unit</strong>
+              <span data-i18n="m1">Pirámide balanceada con ROI real</span>
+            </div>
+            <div class="metric">
+              <strong>CI/CD + SARIF</strong>
+              <span data-i18n="m2">Quality Gates automáticos en cada PR</span>
+            </div>
+            <div class="metric">
+              <strong>Hilvanor MCP</strong>
+              <span data-i18n="m3">16 agentes y 13 tools en VS Code / Cursor</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-card" aria-label="Quality Gate Overview">
+          <div class="panel-bar">
+            <span class="t-dot r"></span><span class="t-dot y"></span><span class="t-dot g"></span>
+            <span class="panel-title">quality-vanguard · release-gate</span>
+            <span class="status-pill">PASS</span>
+          </div>
+          <div class="panel-body">
+            <div class="gate-row">
+              <span class="gate-k">01 · API Contract Suite</span>
+              <span class="gate-v ok">42/42 PASS · 1.8s</span>
+            </div>
+            <div class="gate-row">
+              <span class="gate-k">02 · Playwright E2E (POM + DRY)</span>
+              <span class="gate-v ok">14/14 PASS · 0 flaky</span>
+            </div>
+            <div class="gate-row">
+              <span class="gate-k">03 · Security &amp; Secret Scanner</span>
+              <span class="gate-v ok">0 critical · SARIF 2.1.0</span>
+            </div>
+            <div class="gate-row">
+              <span class="gate-k">04 · Hilvanor Checkpoint Auditors</span>
+              <span class="gate-v amber">3/3 Read-Only Approved</span>
+            </div>
+            <div class="panel-divider"></div>
+            <div class="panel-foot">
+              <code class="mono-dim">branch: feat/checkout-installments → main</code>
+              <span class="mono-ok">Ready for human release ✓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios -->
+    <section id="servicios" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker" data-i18n="srvKicker">01 · Servicios Profesionales</span>
+          <h2 data-i18n="srvTitle">Ingeniería de calidad diseñada para escalar con tu producto</h2>
+          <p class="section-sub" data-i18n="srvSub">Acompañamos a startups, equipos de producto y software factories desde la estrategia inicial hasta suites robustas corriendo en cada Pull Request.</p>
+        </div>
+
+        <div class="cards-grid">
+          <article class="card">
+            <span class="card-num">01</span>
+            <h3 data-i18n="s1Title">Test Automation</h3>
+            <p data-i18n="s1Desc">Frameworks mantenibles desde cero o refactorización de suites existentes con Playwright, Cypress y Selenium, aplicando Page Object Model (POM), fixtures y principio DRY.</p>
+            <div class="tags"><span>Playwright</span><span>Cypress</span><span>TypeScript</span><span>POM / DRY</span></div>
+          </article>
+
+          <article class="card">
+            <span class="card-num">02</span>
+            <h3 data-i18n="s2Title">E2E &amp; API Contract Testing</h3>
+            <p data-i18n="s2Desc">Cobertura end-to-end de flujos críticos web/móvil y validación estricta de contratos HTTP/JSON con Supertest, Vitest, PactumJS y esquemas Zod/OpenAPI.</p>
+            <div class="tags"><span>E2E Críticos</span><span>Supertest</span><span>REST / GraphQL</span><span>Zod</span></div>
+          </article>
+
+          <article class="card">
+            <span class="card-num">03</span>
+            <h3 data-i18n="s3Title">CI/CD Quality Gates</h3>
+            <p data-i18n="s3Desc">Integración de pruebas automatizadas, reportes HTML/JUnit y alertas SARIF 2.1.0 en GitHub Actions, GitLab CI y Azure DevOps con paralelización y cero bloqueos innecesarios.</p>
+            <div class="tags"><span>GitHub Actions</span><span>Azure DevOps</span><span>SARIF 2.1.0</span><span>Docker</span></div>
+          </article>
+
+          <article class="card">
+            <span class="card-num">04</span>
+            <h3 data-i18n="s4Title">QA Consulting &amp; AI Governance</h3>
+            <p data-i18n="s4Desc">Auditoría de calidad, eliminación de tests frágiles (flakiness), matriz de criticidad de negocio y adopción segura de agentes IA con revisiones en modo solo lectura.</p>
+            <div class="tags"><span>Auditoría QA</span><span>Zero Flakiness</span><span>AI QA Gates</span><span>Mentoría</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Producto Destacado: Hilvanor -->
+    <section id="hilvanor-spotlight" class="section">
+      <div class="container">
+        <div class="spotlight">
+          <div class="spotlight-copy">
+            <span class="kicker" data-i18n="hilKicker">02 · Producto Propio</span>
+            <h2 data-i18n-html="hilTitle">Presentamos <em>Hilvanor</em>: gobierno de ingeniería y QA por checkpoints</h2>
+            <p data-i18n="hilDesc">
+              Nuestro servidor Remote MCP y CLI que lleva la disciplina de Quality Vanguard directo a <strong>VS Code, Cursor, Claude y Antigravity</strong>. Analiza requerimientos sin inventar supuestos, planifica checkpoints con matriz de criticidad y audita cada cambio con 3 revisores en modo solo lectura + escáner determinístico de secretos.
+            </p>
+            <ul class="check-list">
+              <li data-i18n="hilLi1">16 agentes especializados y 13 tools MCP (ES / EN + multi-idioma).</li>
+              <li data-i18n="hilLi2">Modelo BYOK: usás tu propia API key de Gemini, Claude u OpenAI sin sobrecargos por usuario.</li>
+              <li data-i18n="hilLi3">Trial gratis de 3 días sin tarjeta, y planes Solo ($10), Team ($39) y Agency ($129).</li>
+            </ul>
+            <div class="hero-actions">
+              <a href="./hilvanor/" class="btn btn-primary" data-i18n="hilBtnDocs">Ver Hilvanor completo →</a>
+              <a href="./hilvanor/#planes" class="btn btn-ghost" data-i18n="hilBtnTrial">Empezar Trial Gratis</a>
+            </div>
+          </div>
+
+          <div class="spotlight-specs">
+            <div class="spec-item">
+              <span class="spec-label">Remote MCP Endpoint</span>
+              <code>Streamable HTTP · MCP 2025-03-26</code>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Read-Only Auditors</span>
+              <code>auditor-tests · revisor-checkpoint · revisor-seguridad</code>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Security Layer</span>
+              <code>Anti-SSRF · Deterministic Secret Guard · SHA-256 diffHash</code>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Trackers &amp; IDEs</span>
+              <code>VS Code · Cursor · Claude · Antigravity · Jira · Linear · GitHub</code>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metodología -->
+    <section id="metodologia" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker" data-i18n="metKicker">03 · Cómo trabajamos</span>
+          <h2 data-i18n="metTitle">Menos burocracia, más evidencia real en cada entrega</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-n">01</span>
+            <h3 data-i18n="mStep1T">Diagnóstico y Matriz de Riesgo</h3>
+            <p data-i18n="mStep1D">Mapeamos tu arquitectura y flujos críticos de negocio para automatizar primero lo que realmente protege ingresos y estabilidad.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-n">02</span>
+            <h3 data-i18n="mStep2T">Arquitectura Limpia</h3>
+            <p data-i18n="mStep2D">Proponemos 3 alternativas técnicas acordes al lenguaje de tu equipo y construimos una base modular POM + DRY sin deuda técnica.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-n">03</span>
+            <h3 data-i18n="mStep3T">Integración en CI/CD</h3>
+            <p data-i18n="mStep3D">Conectamos la suite al pipeline de PRs con ejecución paralela, evidencia automática y gates claros antes de mergear.</p>
+          </div>
+          <div class="step-card">
+            <span class="step-n">04</span>
+            <h3 data-i18n="mStep4T">Transferencia y Autonomía</h3>
+            <p data-i18n="mStep4D">Dejamos documentación viva, Agent Skills a medida y a tu equipo capacitado para mantener y escalar la calidad sin dependencias.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stack -->
+    <section id="stack" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker" data-i18n="stkKicker">04 · Ecosistema Técnico</span>
+          <h2 data-i18n="stkTitle">Tecnologías que dominamos en producción</h2>
+        </div>
+        <div class="stack-pills">
+          <span>Playwright</span><span>Cypress</span><span>Selenium</span><span>WebdriverIO</span>
+          <span>Vitest</span><span>Jest</span><span>Supertest</span><span>Postman / Newman</span>
+          <span>TypeScript</span><span>Node.js</span><span>Python / Pytest</span><span>Java / RestAssured</span>
+          <span>GitHub Actions</span><span>GitLab CI</span><span>Azure DevOps</span><span>Docker</span>
+          <span>Cloudflare Workers</span><span>SARIF 2.1.0</span><span>MCP Protocol</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="cta-section">
+      <div class="container cta-box">
+        <div>
+          <span class="kicker" data-i18n="ctaKicker">Hablemos</span>
+          <h2 data-i18n="ctaTitle">¿Querés elevar la calidad de tus releases o implementar Hilvanor en tu equipo?</h2>
+          <p data-i18n="ctaDesc">Coordinemos una demo técnica de 20 minutos sobre un flujo real de tu producto — sin compromiso.</p>
+        </div>
+        <div class="cta-actions">
+          <a href="https://www.linkedin.com/company/quality-vanguard-automation/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="ctaBtn">Escribir en LinkedIn ↗</a>
+          <a href="mailto:quality.vanguard.uy@gmail.com" class="btn btn-ghost">quality.vanguard.uy@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span><strong>Quality Vanguard</strong> · QA Automation &amp; Software Quality Engineering</span>
+      <div class="footer-links">
+        <a href="./hilvanor/">Hilvanor</a>
+        <a href="./hilvanor/terms.html">Terms</a>
+        <a href="./hilvanor/privacy.html">Privacy</a>
+        <a href="./hilvanor/refund.html">Refunds</a>
+        <a href="mailto:quality.vanguard.uy@gmail.com">quality.vanguard.uy@gmail.com</a>
+        <a href="https://www.linkedin.com/company/quality-vanguard-automation/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
