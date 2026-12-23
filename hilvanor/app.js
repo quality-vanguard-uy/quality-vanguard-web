@@ -76,7 +76,7 @@ document.querySelectorAll('.copy-btn').forEach((btn) => {
 
 // --- Billing banners (?billing=success | ?billing=cancel) y Paddle.js v2 (?_ptxn=txn_...) ---
 // Pegá acá tu Client-side Token de Paddle (test_... para Sandbox o live_... para Producción).
-const PADDLE_CLIENT_TOKEN = '';
+const PADDLE_CLIENT_TOKEN = 'live_7a850c6b781533eba4ab619048c';
 
 function mostrarBannerBilling(tipo, mensaje) {
   const banner = document.getElementById('billing-banner');
