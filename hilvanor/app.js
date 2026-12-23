@@ -141,7 +141,7 @@ function limpiarQueryBilling() {
 
 
 // --- Autoservicio Trial & Checkout (conectado al Worker MCP) ---
-const MCP_API_BASE = 'https://hilvanor-mcp.quality-vanguard-uy-d53.workers.dev';
+const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
 
 (function initSelfService() {
   const modal = document.getElementById('self-service-modal');
