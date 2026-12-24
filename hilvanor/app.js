@@ -110,8 +110,11 @@ function limpiarQueryBilling() {
   const params = new URLSearchParams(window.location.search);
   const billingState = params.get('billing');
   if (billingState === 'success') {
-    mostrarBannerBilling('success', 'Pago confirmado: tu QV_LICENSE_KEY ya quedó activa con el nuevo plan, sin cambiar tu configuración MCP.');
+    mostrarBannerBilling('success', '¡Felicidades! Ya sos parte de Hilvanor — tu suscripción quedó activa.');
     limpiarQueryBilling();
+    setTimeout(() => {
+      if (typeof window.__hvCelebrateSuccess === 'function') window.__hvCelebrateSuccess();
+    }, 120);
   } else if (billingState === 'cancel') {
     mostrarBannerBilling('cancel', 'El proceso de pago fue cancelado. Tu QV_LICENSE_KEY conserva su estado actual; podés reintentarlo cuando quieras.');
     limpiarQueryBilling();
@@ -230,6 +233,13 @@ const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
         form.hidden = true;
         resultBox.hidden = false;
       } else if (data.checkoutUrl) {
+        if (data.licenseKey) {
+          try {
+            localStorage.setItem('qv_pending_license_key', data.licenseKey);
+            localStorage.setItem('qv_pending_lang', lang || 'es');
+            localStorage.setItem('qv_pending_plan', plan || 'solo');
+          } catch { /* ignore */ }
+        }
         if (PADDLE_CLIENT_TOKEN && typeof window.Paddle !== 'undefined' && data.transactionId) {
           closeModal();
           window.Paddle.Checkout.open({ transactionId: data.transactionId });
@@ -259,4 +269,87 @@ const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
   };
   document.getElementById('ss-copy-key')?.addEventListener('click', (e) => copyText(keyOut.textContent, e.currentTarget));
   document.getElementById('ss-copy-snippet')?.addEventListener('click', (e) => copyText(snippetOut.textContent, e.currentTarget));
+
+  function lanzarConfeti() {
+    const canvas = document.createElement('canvas');
+    canvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:99;';
+    document.body.appendChild(canvas);
+    const ctx = canvas.getContext('2d');
+    if (!ctx) { canvas.remove(); return; }
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const colores = ['#f59e0b', '#10b981', '#fbbf24', '#f3f1ec', '#34d399'];
+    const particulas = Array.from({ length: 110 }, () => ({
+      x: Math.random() * canvas.width,
+      y: -20 - Math.random() * canvas.height * 0.4,
+      vx: (Math.random() - 0.5) * 4.5,
+      vy: 2.5 + Math.random() * 4.5,
+      size: 5 + Math.random() * 6,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.2,
+      color: colores[Math.floor(Math.random() * colores.length)],
+    }));
+    const inicio = performance.now();
+    function frame(t) {
+      const elapsed = t - inicio;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const alpha = Math.max(0, 1 - elapsed / 3200);
+      ctx.globalAlpha = alpha;
+      for (const p of particulas) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.06;
+        p.rot += p.vrot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+      }
+      if (elapsed < 3200) requestAnimationFrame(frame);
+      else canvas.remove();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  window.__hvCelebrateSuccess = function celebrateSuccess() {
+    lanzarConfeti();
+    let savedKey = '';
+    let savedLang = 'es';
+    let savedPlan = '';
+    try {
+      savedKey = localStorage.getItem('qv_pending_license_key') || '';
+      savedLang = localStorage.getItem('qv_pending_lang') || 'es';
+      savedPlan = localStorage.getItem('qv_pending_plan') || '';
+    } catch { /* ignore */ }
+
+    const kickerEl = document.getElementById('ss-kicker');
+    if (kickerEl) kickerEl.textContent = '🎉 ¡Bienvenido a Hilvanor!';
+    titleEl.textContent = '¡Felicidades! Ya sos parte de Hilvanor';
+    subEl.textContent = savedPlan
+      ? `Tu plan ${savedPlan.toUpperCase()} está activo. Guardá tu QV_LICENSE_KEY y conectá tu IDE en 30 segundos.`
+      : 'Tu suscripción está activa. Guardá tu QV_LICENSE_KEY y conectá tu IDE en 30 segundos.';
+    errEl.hidden = true;
+    form.hidden = true;
+
+    const keyFinal = savedKey || '<TU_QV_LICENSE_KEY>';
+    keyOut.textContent = keyFinal;
+    snippetOut.textContent = JSON.stringify({
+      servers: {
+        hilvanor: {
+          type: 'http',
+          url: `${MCP_API_BASE}/mcp`,
+          headers: {
+            'X-QV-License-Key': keyFinal,
+            'X-LLM-Provider': 'gemini',
+            'X-LLM-Key': '<TU_API_KEY_GEMINI_CLAUDE_O_OPENAI>',
+            'X-HV-Lang': savedLang,
+          },
+        },
+      },
+    }, null, 2);
+    resultBox.hidden = false;
+    modal.hidden = false;
+  };
 })();
