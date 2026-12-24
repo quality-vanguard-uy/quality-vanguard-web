@@ -309,61 +309,141 @@
       <div class="container">
         <div class="section-head">
           <span class="kicker">06 · Cómo se usa</span>
-          <h2>Una CLI minimalista que se embebe en tu terminal o asistente</h2>
-          <p class="section-sub">Funciona con API keys (Claude, Gemini, OpenAI, Ollama) o directamente con sesiones autenticadas de CLI (<code>agy</code>, <code>claude -p</code>) sin guardar keys.</p>
+          <h2>Conectá Hilvanor en 60 segundos desde tu IDE o terminal con IA</h2>
+          <p class="section-sub">Con <strong>BYOK (Bring Your Own Key)</strong> usás tu propia API key de <strong>Gemini</strong> (Google AI Studio), <strong>Anthropic</strong> (Claude) u <strong>OpenAI</strong>. Tu key y tu código viajan cifrados en memoria y nunca se guardan.</p>
         </div>
 
         <div class="usage-grid">
           <div class="code-panel">
             <div class="code-head">
-              <span>Flujo completo por checkpoints</span>
-              <button class="copy-btn" data-copy="#cmd-flow">Copiar</button>
+              <span>1 · Con API Key (BYOK) en VS Code / Cursor (.vscode/mcp.json)</span>
+              <button class="copy-btn" data-copy="#cmd-vscode">Copiar</button>
             </div>
-            <pre id="cmd-flow"><code># 1. Analizar requerimiento (soporta @archivo.md, Jira o texto)
-hv analizar @requerimiento.md --lane full
-
-# 2. Aprobación de cliente / negocio y planificación por checkpoints
-hv aprobar analisis
-hv planificar
-hv aprobar plan
-
-# 3. Ejecutar checkpoint -> tests -> 3 auditores solo lectura
-hv materializar
-
-# 4. Aprobación humana (commit Conventional Commits + SHA de revert)
-hv aprobar checkpoint CP1
-
-# 5. Abrir PR en GitHub con evidencia, reporte y costos por etapa
-hv pr --abrir --base develop
-hv reporte
-hv costos</code></pre>
+            <pre id="cmd-vscode"><code>{
+  "servers": {
+    "hilvanor": {
+      "type": "http",
+      "url": "https://mcp.qualityvanguard.dev/mcp",
+      "headers": {
+        "X-QV-License-Key": "&lt;TU_QV_LICENSE_KEY&gt;",
+        "X-LLM-Provider": "gemini",
+        "X-LLM-Key": "&lt;TU_API_KEY_GEMINI_CLAUDE_O_OPENAI&gt;",
+        "X-HV-Lang": "es"
+      }
+    }
+  }
+}</code></pre>
           </div>
 
           <div class="code-panel">
             <div class="code-head">
-              <span>Diagnóstico de fallos y lanes rápidos</span>
-              <button class="copy-btn" data-copy="#cmd-lanes">Copiar</button>
+              <span>2 · En Terminal con IA: Antigravity (agy) y Claude Code</span>
+              <button class="copy-btn" data-copy="#cmd-terminal">Copiar</button>
             </div>
-            <pre id="cmd-lanes"><code># Diagnosticar un test caído o bug en modo solo lectura
-hv triage @error-ci.log
+            <pre id="cmd-terminal"><code># A) Antigravity CLI (agy) -&gt; guardar en ~/.gemini/config/mcp_config.json
+{
+  "mcpServers": {
+    "hilvanor": {
+      "url": "https://mcp.qualityvanguard.dev/mcp",
+      "headers": {
+        "X-QV-License-Key": "&lt;TU_QV_LICENSE_KEY&gt;",
+        "X-LLM-Provider": "gemini",
+        "X-LLM-Key": "&lt;TU_API_KEY&gt;",
+        "X-HV-Lang": "es"
+      }
+    }
+  }
+}
 
-# Flujo bug (corre triage automático + exige test de regresión)
-hv analizar @incidente.md --lane bug
+# B) Claude Code en terminal (1 solo comando)
+claude mcp add --transport http hilvanor https://mcp.qualityvanguard.dev/mcp \
+  --header "X-QV-License-Key: &lt;TU_QV_LICENSE_KEY&gt;" \
+  --header "X-LLM-Provider: gemini" \
+  --header "X-LLM-Key: &lt;TU_API_KEY&gt;" \
+  --header "X-HV-Lang: es"</code></pre>
+          </div>
+        </div>
 
-# Hotfix mínimo con test de regresión y auditoría de seguridad
-hv analizar "Error de redondeo en total" --lane hotfix
-
-# Re-ejecutar solo los auditores tras un ajuste manual
-hv revisar CP1
-
-# Verificación cruzada (levanta back + front, corre qa y apaga servicios)
-hv verificar qa
-
-# Auditar cualquier rama o PR en local o GitHub Actions (Markdown + SARIF)
-hv pr-check --base origin/develop --dir . --sarif .hilvanor/pr-check.sarif
-
-# Consultar estado y punto de reanudación
-hv estado</code></pre>
+        <div class="tools-ref">
+          <h3 class="tools-ref-title">3 · Catálogo de las 13 tools MCP: qué hace cada una y ejemplos reales</h3>
+          <p class="tools-ref-sub">Una vez conectado en VS Code, Cursor, Claude Code o <code>agy</code>, pedile a tu asistente cualquiera de estas tools en español o inglés:</p>
+          <div class="table-wrap">
+            <table class="tools-table">
+              <thead>
+                <tr>
+                  <th>Tool / Comando</th>
+                  <th>Qué hace</th>
+                  <th>Ejemplo claro de uso</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>hv_cuenta</code></td>
+                  <td>Consulta tu plan, consumo diario/mensual, cambia el idioma (<code>es</code>/<code>en</code>/<code>pt</code>...) y devuelve el link del portal de facturación/baja (<strong>0 cuota, sin API key</strong>).</td>
+                  <td><em>"Usá <code>hv_cuenta</code> para ver mi consumo y cambiar el idioma a inglés (<code>lang: en</code>)."</em></td>
+                </tr>
+                <tr>
+                  <td><code>hv_contexto</code></td>
+                  <td>Onboarding inicial: entrevista o ingiere un <code>.md</code> / URL pública para consolidar reglas de negocio y estándares de tu empresa.</td>
+                  <td><em>"Ejecutá <code>hv_contexto</code> con nuestras reglas en <code>empresa/reglas.md</code>."</em></td>
+                </tr>
+                <tr>
+                  <td><code>hv_conectar_repos</code></td>
+                  <td>Pide acceso y convención de ramas para repos existentes o propone 3 nombres estándar Git + visibilidad + licencia para un repo nuevo.</td>
+                  <td><em>"Corré <code>hv_conectar_repos</code> sobre mis repos <code>back</code> y <code>front</code>."</em></td>
+                </tr>
+                <tr>
+                  <td><code>hv_proponer_arquitectura</code></td>
+                  <td>Detecta si el repo existe o es desde cero y propone 3 opciones rankeadas + #4 a medida (stack, BD, patrones y estructura de carpetas).</td>
+                  <td><em>"Usá <code>hv_proponer_arquitectura</code> para un MVP fullstack escalable a 50k usuarios."</em></td>
+                </tr>
+                <tr>
+                  <td><code>hv_proponer_qa</code></td>
+                  <td>Propone 3 alternativas rankeadas + #4 personalizada para Unit, API test, E2E UI, ubicación de carpeta y patrón (POM + DRY).</td>
+                  <td><em>"Ejecutá <code>hv_proponer_qa</code> analizando nuestro repo React + Express."</em></td>
+                </tr>
+                <tr>
+                  <td><code>hv_proponer_deploy</code></td>
+                  <td>Propone 3 opciones rankeadas + #4 a medida de hosting, CI/CD con aprobación humana, rollback y checklist Pre-Deploy (nunca auto-deploya).</td>
+                  <td><em>"Corré <code>hv_proponer_deploy</code> para API Node + front Vite con bajo costo."</em></td>
+                </tr>
+                <tr>
+                  <td><code>hv_proponer_skills</code></td>
+                  <td>Analiza tu stack y propone crear o mejorar Agent Skills (<code>SKILL.md</code>) con buenas prácticas oficiales.</td>
+                  <td><em>"Ejecutá <code>hv_proponer_skills</code> para TypeScript, Prisma y Playwright."</em></td>
+                </tr>
+                <tr>
+                  <td><code>hv_triage</code></td>
+                  <td>Diagnostica en modo solo lectura un bug o test caído (<code>bug_producto</code>, <code>test_fragil</code>, <code>ambiente_datos</code>, <code>regresion_contrato</code>).</td>
+                  <td><em>"Hacé <code>hv_triage</code> sobre este error 500 en <code>POST /checkout</code>."</em></td>
+                </tr>
+                <tr>
+                  <td><code>hv_analizar</code></td>
+                  <td>Analiza un requerimiento con Analista + Revisor solo lectura, detectando ambigüedades (<code>[PENDIENTE: P#]</code>) sin inventar supuestos.</td>
+                  <td><em>"Ejecutá <code>hv_analizar</code> sobre <code>requerimiento-cuotas.md</code> en lane <code>full</code>."</em></td>
+                </tr>
+                <tr>
+                  <td><code>hv_responder_negocio</code></td>
+                  <td>Responde automáticamente preguntas abiertas del análisis usando tu documentación de empresa sin alucinar reglas no documentadas.</td>
+                  <td><em>"Usá <code>hv_responder_negocio</code> para contestar P1..P4 según nuestras políticas."</em></td>
+                </tr>
+                <tr>
+                  <td><code>hv_planificar</code></td>
+                  <td>Genera el plan por checkpoints (<code>CP1..CPN</code>) y la Matriz de Criticidad y Pruebas validada por el revisor de plan.</td>
+                  <td><em>"Corré <code>hv_planificar</code> con el análisis aprobado y las respuestas P1..P4."</em></td>
+                </tr>
+                <tr>
+                  <td><code>hv_auditar_checkpoint</code></td>
+                  <td>Ejecuta en paralelo 3 auditores solo lectura (tests, checkpoint, seguridad) + escáner determinístico de secretos y devuelve SARIF 2.1.0.</td>
+                  <td><em>"Auditá el <code>git diff</code> de <code>CP1</code> con <code>hv_auditar_checkpoint</code> antes de commitear."</em></td>
+                </tr>
+                <tr>
+                  <td><code>hv_pr_check</code></td>
+                  <td>Audita cualquier Pull Request completo sin requerir <code>plan.json</code>, devolviendo veredicto, tabla Markdown y SARIF 2.1.0.</td>
+                  <td><em>"Corré <code>hv_pr_check</code> contra <code>origin/main</code> sobre esta rama."</em></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
