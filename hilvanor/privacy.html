@@ -38,7 +38,7 @@
     <p>Quality Vanguard collects only the minimum data necessary to provision and validate your Hilvanor license:</p>
     <ul>
       <li><strong>Account &amp; License Metadata:</strong> customer/company name, email address, license key (<code>QV_LICENSE_KEY</code>), subscription plan, status, expiration timestamp, and daily/monthly request counters.</li>
-      <li><strong>Payment Information:</strong> payment details are collected and processed directly by our Merchant of Record (Paddle.com). Quality Vanguard does not store credit card numbers.</li>
+      <li><strong>Payment Information:</strong> payment details are collected and processed directly by Stripe. Quality Vanguard does not store credit card numbers.</li>
     </ul>
 
     <h2>2. Zero Retention of Source Code and BYOK Keys</h2>
@@ -50,7 +50,7 @@
     <h2>3. Subprocessors</h2>
     <ul>
       <li><strong>Cloudflare Workers &amp; KV:</strong> serverless execution and license metadata storage.</li>
-      <li><strong>Paddle.com:</strong> payment processing, invoicing, and tax compliance.</li>
+      <li><strong>Stripe:</strong> payment processing, invoicing, and subscription billing portal.</li>
       <li><strong>Your chosen AI Provider (BYOK):</strong> requests are forwarded directly to the provider you configure (Google Gemini, Anthropic, or OpenAI) under your own provider agreement.</li>
     </ul>
 

@@ -74,10 +74,7 @@ document.querySelectorAll('.copy-btn').forEach((btn) => {
   });
 });
 
-// --- Billing banners (?billing=success | ?billing=cancel) y Paddle.js v2 (?_ptxn=txn_...) ---
-// Pegá acá tu Client-side Token de Paddle (test_... para Sandbox o live_... para Producción).
-const PADDLE_CLIENT_TOKEN = 'live_7a850c6b781533eba4ab619048c';
-
+// --- Billing banners (?billing=success | ?billing=cancel) para Stripe Checkout ---
 function mostrarBannerBilling(tipo, mensaje) {
   const banner = document.getElementById('billing-banner');
   const text = document.getElementById('billing-banner-text');
@@ -90,14 +87,10 @@ function mostrarBannerBilling(tipo, mensaje) {
 
 function limpiarQueryBilling() {
   const url = new URL(window.location.href);
-  let cambio = false;
-  for (const param of ['billing', '_ptxn']) {
-    if (url.searchParams.has(param)) {
-      url.searchParams.delete(param);
-      cambio = true;
-    }
+  if (url.searchParams.has('billing')) {
+    url.searchParams.delete('billing');
+    window.history.replaceState({}, '', url.pathname + (url.search || '') + url.hash);
   }
-  if (cambio) window.history.replaceState({}, '', url.pathname + (url.search || '') + url.hash);
 }
 
 (function initBilling() {
@@ -119,27 +112,6 @@ function limpiarQueryBilling() {
     mostrarBannerBilling('cancel', 'El proceso de pago fue cancelado. Tu QV_LICENSE_KEY conserva su estado actual; podés reintentarlo cuando quieras.');
     limpiarQueryBilling();
   }
-
-  const initPaddle = () => {
-    if (!PADDLE_CLIENT_TOKEN || typeof window.Paddle === 'undefined') return;
-    if (PADDLE_CLIENT_TOKEN.startsWith('test_')) {
-      window.Paddle.Environment.set('sandbox');
-    }
-    window.Paddle.Initialize({
-      token: PADDLE_CLIENT_TOKEN,
-      eventCallback(ev) {
-        if (ev?.name === 'checkout.completed') {
-          mostrarBannerBilling('success', 'Pago confirmado: tu QV_LICENSE_KEY ya quedó activa con el nuevo plan, sin cambiar tu configuración MCP.');
-          limpiarQueryBilling();
-        } else if (ev?.name === 'checkout.closed' && params.has('_ptxn')) {
-          limpiarQueryBilling();
-        }
-      },
-    });
-  };
-
-  if (document.readyState === 'complete') initPaddle();
-  else window.addEventListener('load', initPaddle, { once: true });
 })();
 
 
@@ -240,12 +212,7 @@ const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
             localStorage.setItem('qv_pending_plan', plan || 'solo');
           } catch { /* ignore */ }
         }
-        if (PADDLE_CLIENT_TOKEN && typeof window.Paddle !== 'undefined' && data.transactionId) {
-          closeModal();
-          window.Paddle.Checkout.open({ transactionId: data.transactionId });
-        } else {
-          window.location.href = data.checkoutUrl;
-        }
+        window.location.href = data.checkoutUrl;
       }
     } catch (err) {
       const rawMsg = String(err?.message || '');
