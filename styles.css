@@ -76,18 +76,16 @@ body {
 }
 
 .brand-logo {
-  width: 54px;
-  height: 54px;
-  border-radius: 10px;
+  width: 56px;
+  height: 56px;
   object-fit: contain;
-  background: rgba(255, 255, 255, 0.03);
-  padding: 2px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.32));
+  transition: transform 0.2s ease;
 }
+.brand:hover .brand-logo { transform: scale(1.05); }
 
-.brand-text { font-weight: 700; letter-spacing: -0.02em; font-size: 1.05rem; }
-.brand-sub { color: var(--muted); font-size: 0.78rem; border-left: 1px solid var(--border-strong); padding-left: 0.65rem; }
+.brand-text { font-weight: 700; letter-spacing: -0.025em; font-size: 1.28rem; }
+.brand-sub { color: var(--muted); font-size: 0.82rem; border-left: 1px solid var(--border-strong); padding-left: 0.7rem; }
 
 .nav { display: flex; align-items: center; gap: 1.15rem; flex-wrap: wrap; }
 .nav a { color: var(--muted); text-decoration: none; font-size: 0.88rem; font-weight: 500; transition: color 0.15s; }
