@@ -159,6 +159,35 @@
             <p>El humano aprueba el checkpoint, se commitea en <em>Conventional Commits</em> limpio, se guarda el SHA completo para <code>git revert</code> y se genera <code>PR.md</code> + <code>reporte.md</code>.</p>
           </li>
         </ol>
+
+        <div id="fullstack-sdlc" style="margin-top:2.5rem;">
+          <div class="section-head" style="margin-bottom:1.25rem;">
+            <span class="kicker">Cobertura Full-Stack del SDLC</span>
+            <h3 style="font-size:1.45rem;margin:0.35rem 0 0;">Mucho más que QA: arquitectura, desarrollo Back/Front, BD, Docker y Deploy</h3>
+          </div>
+          <div class="cards-4">
+            <article class="card">
+              <span class="card-num">BACK</span>
+              <h3>Backend &amp; APIs</h3>
+              <p>Propone arquitectura por capas y patrones DRY (<code>hv_proponer_arquitectura</code>), desarrolla endpoints tipados y verifica contratos HTTP/JSON reales entre servicios.</p>
+            </article>
+            <article class="card">
+              <span class="card-num">FRONT</span>
+              <h3>Frontend &amp; Contratos UI</h3>
+              <p>Alinea pantallas y estados con los contratos del backend, evita lógica de negocio duplicada en vistas y coordina pruebas cruzadas <code>back</code> + <code>front</code> con healthcheck.</p>
+            </article>
+            <article class="card">
+              <span class="card-num">DB</span>
+              <h3>Base de Datos &amp; Esquemas</h3>
+              <p>Define motor, modelado y migraciones (PostgreSQL, MySQL, SQLite, Prisma/ORM) y bloquea columnas SQL o variables de entorno inventadas sin respaldo en el repo.</p>
+            </article>
+            <article class="card">
+              <span class="card-num">OPS</span>
+              <h3>Docker, Jira &amp; Deploy</h3>
+              <p>Publica tasks en <strong>Jira, Linear, GitHub o Azure DevOps</strong>, audita <code>Dockerfile</code>/skills y propone CI/CD, hosting y rollback con gate humano (<code>hv_proponer_deploy</code>).</p>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 
