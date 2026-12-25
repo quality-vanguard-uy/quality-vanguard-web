@@ -145,8 +145,17 @@ const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
     recover: { title: 'Recuperar tu QV_LICENSE_KEY', sub: 'Ingresá el email con el que te registraste (plan pago o trial) y te reenviamos tu licencia.', btn: 'Enviar mi licencia por email →', isPaid: false, isRecover: true },
   };
 
+  const PLAN_META_EN = {
+    trial: { title: 'Start Your Free Trial (3 days)', sub: 'Get your QV_LICENSE_KEY instantly with no credit card (10 req/day · 25 total).', btn: 'Generate Free Trial →', isPaid: false, isRecover: false },
+    solo: { title: 'Solo Plan Subscription (USD 10 / mo)', sub: '35 executions/day · 500/mo (IDE-native $0 API or optional BYOK).', btn: 'Continue to secure checkout →', isPaid: true, isRecover: false },
+    team: { title: 'Team Plan Subscription (USD 39 / mo)', sub: '120 executions/day · 2,000/mo · unlimited users & repositories.', btn: 'Continue to secure checkout →', isPaid: true, isRecover: false },
+    agency: { title: 'Agency Plan Subscription (USD 129 / mo)', sub: '350 executions/day · 6,000/mo · unlimited clients & seats.', btn: 'Continue to secure checkout →', isPaid: true, isRecover: false },
+    recover: { title: 'Recover Your QV_LICENSE_KEY', sub: 'Enter the email you registered with (paid or trial) and we will resend your key.', btn: 'Email my license key →', isPaid: false, isRecover: true },
+  };
+
   function openModal(plan) {
-    const meta = PLAN_META[plan] || PLAN_META.trial;
+    const dict = window.__hvLang === 'en' ? PLAN_META_EN : PLAN_META;
+    const meta = dict[plan] || dict.trial;
     planInput.value = plan;
     titleEl.textContent = meta.title;
     subEl.textContent = meta.sub;
@@ -161,6 +170,7 @@ const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
     form.hidden = false;
     modal.hidden = false;
   }
+  window.__hvOpenModal = openModal;
 
   function closeModal() { modal.hidden = true; }
 

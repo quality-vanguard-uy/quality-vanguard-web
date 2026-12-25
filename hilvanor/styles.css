@@ -613,6 +613,20 @@ code {
 .ss-key-box code { flex: 1; font-family: var(--font-mono); font-size: 0.82rem; color: var(--amber); word-break: break-all; }
 .ss-code { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 0.85rem; overflow-x: auto; font-family: var(--font-mono); font-size: 0.75rem; color: var(--text); margin: 0 0 0.85rem; }
 button.price-btn { width: 100%; cursor: pointer; }
+.lang-toggle {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: var(--amber);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: background 0.15s, color 0.15s;
+}
+.lang-toggle:hover { background: var(--amber); color: #0b1020; }
 
 /* Tools reference table */
 .tools-ref { margin-top: 2.5rem; }
