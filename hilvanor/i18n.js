@@ -11,9 +11,9 @@
   };
 
   const EN_SELECTORS = [
-    ['.eyebrow', '<span class="dot"></span> Quality Engineering &amp; AI Governance · Remote MCP + CLI'],
-    ['.hero-copy h1', '<em>"Tests are green"</em> is a claim.<br>Hilvanor demands <span>verifiable evidence.</span>'],
-    ['.hero-copy .lead', 'Weaves business requirements with API contracts, code, automated test suites, and human approvals per <strong>checkpoint</strong>. Before every commit, <strong>read-only</strong> auditors inspect the real diff to block hallucinations, fake mock tests, and security risks.'],
+    ['.eyebrow', '<span class="dot"></span> End-to-End AI SDLC · Analysis · Architecture · Jira · Dev · QA · Deploy'],
+    ['.hero-copy h1', '<em>"Tests are green"</em> is a claim.<br>Hilvanor governs <span>your entire SDLC.</span>'],
+    ['.hero-copy .lead', 'End-to-end engineering orchestration with <strong>human checkpoints</strong>: zero-assumption business analysis, architecture, <strong>Jira/Linear/GitHub/Azure</strong> planning, <strong>backend &amp; frontend</strong> development, automated QA, and <strong>deploy</strong> strategy. Before every commit, 3 <strong>read-only</strong> auditors inspect the real diff to block hallucinations, fake mocks, and security risks.'],
     ['.hero-actions .btn-primary', 'Connect in 60 seconds'],
     ['.hero-actions .btn-ghost', 'Explore QA criticality matrix'],
     ['.hero-meta > div:nth-child(1) span', 'commits without human approval'],
@@ -164,8 +164,8 @@
     }
 
     document.title = currentLang === 'en'
-      ? 'Hilvanor — AI Engineering & QA Governance with Verifiable Checkpoints | Quality Vanguard'
-      : 'Hilvanor — Ingeniería y QA asistido por IA con checkpoints verificables | Quality Vanguard';
+      ? 'Hilvanor — End-to-End AI SDLC MCP (Analysis, Architecture, Jira, Dev, QA & Deploy) | Quality Vanguard'
+      : 'Hilvanor — Orquestador End-to-End de Ingeniería con IA (Análisis, Arquitectura, Jira, Dev, QA y Deploy) | Quality Vanguard';
 
     document.querySelectorAll('.nav a').forEach((a) => {
       remember(a);
