@@ -126,6 +126,11 @@ const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
   const titleEl = document.getElementById('ss-title');
   const subEl = document.getElementById('ss-subtitle');
   const keyWrap = document.getElementById('ss-key-wrap');
+  const nameWrap = document.getElementById('ss-name-wrap');
+  const langWrap = document.getElementById('ss-lang-wrap');
+  const nameInput = document.getElementById('ss-name');
+  const recoverOkBox = document.getElementById('ss-recover-ok');
+  const recoverMsg = document.getElementById('ss-recover-msg');
   const submitBtn = document.getElementById('ss-submit');
   const errEl = document.getElementById('ss-error');
   const keyOut = document.getElementById('ss-key-out');
@@ -133,10 +138,11 @@ const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
   if (!modal || !form) return;
 
   const PLAN_META = {
-    trial: { title: 'Empezá tu Trial Gratis (3 días)', sub: 'Generá tu QV_LICENSE_KEY al instante sin tarjeta (10 req/día · 25 totales).', btn: 'Generar Trial ahora →', isPaid: false },
-    solo: { title: 'Suscripción Plan Solo (USD 10 / mes)', sub: '35 ejecuciones/día · 500/mes con tu propia API key (BYOK).', btn: 'Continuar al pago seguro →', isPaid: true },
-    team: { title: 'Suscripción Plan Team (USD 39 / mes)', sub: '120 ejecuciones/día · 2.000/mes · usuarios y repos ilimitados.', btn: 'Continuar al pago seguro →', isPaid: true },
-    agency: { title: 'Suscripción Plan Agency (USD 129 / mes)', sub: '350 ejecuciones/día · 6.000/mes · multi-cliente sin límite de asientos.', btn: 'Continuar al pago seguro →', isPaid: true },
+    trial: { title: 'Empezá tu Trial Gratis (3 días)', sub: 'Generá tu QV_LICENSE_KEY al instante sin tarjeta (10 req/día · 25 totales).', btn: 'Generar Trial ahora →', isPaid: false, isRecover: false },
+    solo: { title: 'Suscripción Plan Solo (USD 10 / mes)', sub: '35 ejecuciones/día · 500/mes (sin API key en el IDE o BYOK en CI/CD).', btn: 'Continuar al pago seguro →', isPaid: true, isRecover: false },
+    team: { title: 'Suscripción Plan Team (USD 39 / mes)', sub: '120 ejecuciones/día · 2.000/mes · usuarios y repos ilimitados.', btn: 'Continuar al pago seguro →', isPaid: true, isRecover: false },
+    agency: { title: 'Suscripción Plan Agency (USD 129 / mes)', sub: '350 ejecuciones/día · 6.000/mes · multi-cliente sin límite de asientos.', btn: 'Continuar al pago seguro →', isPaid: true, isRecover: false },
+    recover: { title: 'Recuperar tu QV_LICENSE_KEY', sub: 'Ingresá el email con el que te registraste (plan pago o trial) y te reenviamos tu licencia.', btn: 'Enviar mi licencia por email →', isPaid: false, isRecover: true },
   };
 
   function openModal(plan) {
@@ -146,8 +152,12 @@ const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
     subEl.textContent = meta.sub;
     submitBtn.textContent = meta.btn;
     keyWrap.hidden = !meta.isPaid;
+    if (nameWrap) nameWrap.hidden = Boolean(meta.isRecover);
+    if (langWrap) langWrap.hidden = Boolean(meta.isRecover);
+    if (nameInput) nameInput.required = !meta.isRecover;
     errEl.hidden = true;
     resultBox.hidden = true;
+    if (recoverOkBox) recoverOkBox.hidden = true;
     form.hidden = false;
     modal.hidden = false;
   }
@@ -173,10 +183,12 @@ const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
     submitBtn.textContent = 'Procesando...';
 
     try {
-      const endpoint = plan === 'trial' ? '/public/trial' : '/public/checkout';
+      const endpoint = plan === 'trial' ? '/public/trial' : plan === 'recover' ? '/public/recover' : '/public/checkout';
       const payload = plan === 'trial'
         ? { cliente, email, lang }
-        : { plan, cliente, email, lang, ...(existingKey ? { licenseKey: existingKey } : {}) };
+        : plan === 'recover'
+          ? { email, lang }
+          : { plan, cliente, email, lang, ...(existingKey ? { licenseKey: existingKey } : {}) };
       const r = await fetch(`${MCP_API_BASE}${endpoint}`, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
@@ -185,7 +197,11 @@ const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
       const data = await r.json().catch(() => ({}));
       if (!r.ok) throw new Error(data.error || `Error HTTP ${r.status}`);
 
-      if (plan === 'trial') {
+      if (plan === 'recover') {
+        if (recoverMsg && data.mensaje) recoverMsg.textContent = data.mensaje;
+        form.hidden = true;
+        if (recoverOkBox) recoverOkBox.hidden = false;
+      } else if (plan === 'trial') {
         keyOut.textContent = data.licenseKey;
         const snippet = JSON.stringify({
           servers: {
@@ -194,8 +210,6 @@ const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
               url: data.mcpUrl || `${MCP_API_BASE}/mcp`,
               headers: {
                 'X-QV-License-Key': data.licenseKey,
-                'X-LLM-Provider': 'gemini',
-                'X-LLM-Key': '<TU_API_KEY_GEMINI_CLAUDE_O_OPENAI>',
                 'X-HV-Lang': lang,
               },
             },

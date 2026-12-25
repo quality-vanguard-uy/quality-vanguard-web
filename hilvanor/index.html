@@ -515,6 +515,11 @@ claude mcp add --transport http hilvanor https://mcp.qualityvanguard.dev/mcp \
             <button type="button" class="btn btn-ghost price-btn js-plan-trigger" data-plan="agency">Activar Agency →</button>
           </article>
         </div>
+
+        <p style="text-align:center;margin-top:1.25rem;color:var(--muted,#94a3b8);font-size:0.95rem;">
+          ¿Ya tenés suscripción o trial y cerraste la pestaña sin guardar tu <code>QV_LICENSE_KEY</code>?
+          <button type="button" class="js-plan-trigger" data-plan="recover" style="background:none;border:none;color:var(--amber,#f59e0b);font-weight:600;cursor:pointer;text-decoration:underline;padding:0;margin-left:0.25rem;">Recuperar por email →</button>
+        </p>
       </div>
     </section>
 
@@ -556,7 +561,7 @@ claude mcp add --transport http hilvanor https://mcp.qualityvanguard.dev/mcp \
 
       <form id="ss-form" class="ss-form">
         <input type="hidden" id="ss-plan" value="trial">
-        <label>
+        <label id="ss-name-wrap">
           <span>Nombre o equipo</span>
           <input type="text" id="ss-name" required placeholder="Ej. Quality Vanguard">
         </label>
@@ -564,7 +569,7 @@ claude mcp add --transport http hilvanor https://mcp.qualityvanguard.dev/mcp \
           <span>Email corporativo o personal</span>
           <input type="email" id="ss-email" required placeholder="tu@empresa.com">
         </label>
-        <label>
+        <label id="ss-lang-wrap">
           <span>Idioma preferido del MCP</span>
           <select id="ss-lang">
             <option value="es">Español (es)</option>
@@ -579,6 +584,10 @@ claude mcp add --transport http hilvanor https://mcp.qualityvanguard.dev/mcp \
         <p id="ss-error" class="ss-error" hidden></p>
         <button type="submit" id="ss-submit" class="btn btn-primary" style="width:100%;">Generar Trial ahora →</button>
       </form>
+
+      <div id="ss-recover-ok" class="ss-result" hidden>
+        <p class="ss-ok" id="ss-recover-msg"><strong>✓ Solicitud procesada.</strong> Si existe una licencia asociada a ese email, te acabamos de enviar tu <code>QV_LICENSE_KEY</code>.</p>
+      </div>
 
       <div id="ss-result" class="ss-result" hidden>
         <p class="ss-ok"><strong>✓ ¡Licencia generada!</strong> Guardá tu <code>QV_LICENSE_KEY</code>:</p>
