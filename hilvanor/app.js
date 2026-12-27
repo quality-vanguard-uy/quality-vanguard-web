@@ -46,8 +46,54 @@ Despachando auditores (solo lectura · nivel Opus)...
 
 const outputEl = document.getElementById('terminal-output');
 const tabs = document.querySelectorAll('.t-tab');
+let demoTimers = [];
+
+function clearDemoTimers() {
+  demoTimers.forEach((id) => clearTimeout(id));
+  demoTimers = [];
+}
+
+function getLiveDemoSteps() {
+  const isEn = window.__hvLang === 'en';
+  if (isEn) {
+    return [
+      `<span class="tok-dim">$ hv_pr_check --base origin/main</span>\nInspecting <span class="tok-ok">feat/checkout-installments</span> (14 files · auto-filtered <code>package-lock.json</code>)...`,
+      `\n\n<span class="tok-err">✗ [DETERMINISTIC SECRET GUARD]</span> src/payments.ts:18\n  Hardcoded Stripe credential detected (<code>sk_live_***</code>) — non-overridable block.`,
+      `\n\nDispatching 3 read-only auditors in parallel ($0 extra AI API key):\n  <span class="tok-err">✗ auditor-tests</span>       [CRITICAL] tests/payments.spec.ts mocks charge()\n  <span class="tok-ok">✓ revisor-checkpoint</span>  Diff aligned with contract &amp; schema\n  <span class="tok-err">✗ revisor-seguridad</span>   [CRITICAL] Exposed live key in git diff`,
+      `\n\n<span class="tok-err">→ PR BLOCKED</span> · SARIF 2.1.0 uploaded to GitHub Code Scanning.\n<span class="tok-ok">0 secrets leaked to main · 0 false greens merged.</span>`,
+    ];
+  }
+  return [
+    `<span class="tok-dim">$ hv_pr_check --base origin/main</span>\nAnalizando <span class="tok-ok">feat/checkout-installments</span> (14 archivos · <code>package-lock.json</code> auto-filtrado)...`,
+    `\n\n<span class="tok-err">✗ [GUARDIA DETERMINÍSTICA DE SECRETOS]</span> src/payments.ts:18\n  Credencial Stripe hardcodeada detectada (<code>sk_live_***</code>) — bloqueo no anulable.`,
+    `\n\nEjecutando 3 auditores en paralelo (modo solo lectura · $0 API key extra):\n  <span class="tok-err">✗ auditor-tests</span>       [CRITICAL] tests/payments.spec.ts solo mockea charge()\n  <span class="tok-ok">✓ revisor-checkpoint</span>  Diff alineado con contrato y esquema\n  <span class="tok-err">✗ revisor-seguridad</span>   [CRITICAL] Clave live expuesta en el diff`,
+    `\n\n<span class="tok-err">→ PR BLOQUEADO</span> · SARIF 2.1.0 listo para GitHub Code Scanning.\n<span class="tok-ok">0 secretos filtrados a main · 0 falsos verdes mergeados.</span>`,
+  ];
+}
+
+function runLiveDemo() {
+  clearDemoTimers();
+  tabs.forEach((t) => {
+    const active = t.dataset.tab === 'live';
+    t.classList.toggle('active', active);
+    t.setAttribute('aria-selected', String(active));
+  });
+  const steps = getLiveDemoSteps();
+  outputEl.innerHTML = steps[0];
+  const delays = [700, 1550, 2550];
+  delays.forEach((ms, idx) => {
+    demoTimers.push(setTimeout(() => {
+      outputEl.innerHTML += steps[idx + 1];
+    }, ms));
+  });
+}
 
 function selectTab(key) {
+  clearDemoTimers();
+  if (key === 'live') {
+    runLiveDemo();
+    return;
+  }
   outputEl.innerHTML = SAMPLES[key] || '';
   tabs.forEach((t) => {
     const active = t.dataset.tab === key;
@@ -57,6 +103,7 @@ function selectTab(key) {
 }
 
 tabs.forEach((btn) => btn.addEventListener('click', () => selectTab(btn.dataset.tab)));
+document.getElementById('btn-run-demo')?.addEventListener('click', runLiveDemo);
 selectTab('analisis');
 
 document.querySelectorAll('.copy-btn').forEach((btn) => {
@@ -153,6 +200,28 @@ const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
     recover: { title: 'Recover Your QV_LICENSE_KEY', sub: 'Enter the email you registered with (paid or trial) and we will resend your key.', btn: 'Email my license key →', isPaid: false, isRecover: true },
   };
 
+  function actualizarLinksInstalacion(licenseKey, mcpUrl, lang) {
+    const vsLink = document.getElementById('ss-install-vscode');
+    const curLink = document.getElementById('ss-install-cursor');
+    if (vsLink) {
+      const vsCfg = {
+        name: 'hilvanor',
+        type: 'http',
+        url: mcpUrl,
+        headers: { 'X-QV-License-Key': licenseKey, 'X-HV-Lang': lang },
+      };
+      vsLink.href = `vscode:mcp/install?${encodeURIComponent(JSON.stringify(vsCfg))}`;
+    }
+    if (curLink) {
+      const curCfg = {
+        url: mcpUrl,
+        headers: { 'X-QV-License-Key': licenseKey, 'X-HV-Lang': lang },
+      };
+      const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(curCfg))));
+      curLink.href = `cursor://anysphere.cursor-deeplink/mcp/install?name=hilvanor&config=${encodeURIComponent(b64)}`;
+    }
+  }
+
   function openModal(plan) {
     const dict = window.__hvLang === 'en' ? PLAN_META_EN : PLAN_META;
     const meta = dict[plan] || dict.trial;
@@ -212,12 +281,14 @@ const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
         form.hidden = true;
         if (recoverOkBox) recoverOkBox.hidden = false;
       } else if (plan === 'trial') {
+        const mcpUrl = data.mcpUrl || `${MCP_API_BASE}/mcp`;
         keyOut.textContent = data.licenseKey;
+        actualizarLinksInstalacion(data.licenseKey, mcpUrl, lang);
         const snippet = JSON.stringify({
           servers: {
             hilvanor: {
               type: 'http',
-              url: data.mcpUrl || `${MCP_API_BASE}/mcp`,
+              url: mcpUrl,
               headers: {
                 'X-QV-License-Key': data.licenseKey,
                 'X-HV-Lang': lang,
@@ -325,16 +396,16 @@ const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
     form.hidden = true;
 
     const keyFinal = savedKey || '<TU_QV_LICENSE_KEY>';
+    const mcpUrl = `${MCP_API_BASE}/mcp`;
     keyOut.textContent = keyFinal;
+    actualizarLinksInstalacion(keyFinal, mcpUrl, savedLang);
     snippetOut.textContent = JSON.stringify({
       servers: {
         hilvanor: {
           type: 'http',
-          url: `${MCP_API_BASE}/mcp`,
+          url: mcpUrl,
           headers: {
             'X-QV-License-Key': keyFinal,
-            'X-LLM-Provider': 'gemini',
-            'X-LLM-Key': '<TU_API_KEY_GEMINI_CLAUDE_O_OPENAI>',
             'X-HV-Lang': savedLang,
           },
         },

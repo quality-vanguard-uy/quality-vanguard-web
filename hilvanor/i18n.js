@@ -22,6 +22,12 @@
     ['.t-tab[data-tab="analisis"]', '1. Analysis'],
     ['.t-tab[data-tab="reviewer"]', '2. Reviewer Gate'],
     ['.t-tab[data-tab="evidencia"]', '3. Evidence & Revert'],
+    ['#btn-live-demo', '▶ PR Check Demo (5s)'],
+    ['#btn-run-demo', '▶ Simulate real audit in 5s'],
+    ['#btn-demo-trial', 'Try on your repo (Trial $0) →'],
+    ['#ss-install-vscode', '⚡ Install in VS Code'],
+    ['#ss-install-cursor', '⚡ Install in Cursor'],
+    ['#ss-manual-hint', 'Or paste this manually into <code>.vscode/mcp.json</code>, Cursor, Claude Code, or Antigravity (no extra API key):'],
 
     ['#problema .kicker', '01 · The real problem'],
     ['#problema .section-head h2', 'AI does not break production by coding slowly.<br>It breaks production by coding fast without engineering gates.'],
