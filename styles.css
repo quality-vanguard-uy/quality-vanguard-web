@@ -451,14 +451,16 @@ h2 {
     background: rgba(11, 14, 17, 0.98);
     backdrop-filter: blur(18px);
     border-bottom: 1px solid var(--border-strong);
-    padding: 0.75rem 1.25rem 1.15rem;
+    padding: 0.75rem 1.25rem calc(1.35rem + env(safe-area-inset-bottom, 0px));
     box-shadow: 0 22px 44px rgba(0, 0, 0, 0.55);
     margin-left: 0;
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
   }
   .nav.is-open { display: flex; }
   .nav a { padding: 0.75rem 0.5rem; font-size: 0.96rem; border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
-  .nav a:last-child { border-bottom: none; }
-  .nav .nav-cta { margin-top: 0.55rem; text-align: center; justify-content: center; padding: 0.75rem 1rem; border-color: var(--amber); color: var(--amber); }
+  .nav a:not(.nav-cta):last-of-type { border-bottom: none; }
+  .nav .nav-cta { margin-top: 0.55rem; text-align: center; justify-content: center; padding: 0.75rem 1rem; border: 1px solid var(--amber); border-radius: 8px; color: var(--amber); }
 }
 @media (max-width: 600px) {
   .brand-sub { display: none; }
