@@ -100,7 +100,7 @@
     ['#uso .scan-copy .pill', 'No AI API Key · Uses your IDE subscription'],
     ['#uso .scan-copy h3', 'See it in action: smart repo scanning with <code>hv_contexto</code>'],
     ['#uso .scan-lead', 'When you call <code>hv_contexto</code> in your IDE, Hilvanor asks 2 quick questions before spending quota and automatically scales to your codebase size:'],
-    ['#uso .tools-ref-title', '3 · Catalog of all 13 MCP tools: what each does &amp; real examples'],
+    ['#uso .tools-ref-title', '3 · Catalog of all 15 MCP tools: what each does &amp; real examples'],
     ['#uso .tools-ref-sub', 'Once connected in VS Code, Cursor, Claude Code, or <code>agy</code>, ask your assistant to run any of these tools in English or Spanish:'],
     ['#uso .tools-table thead th:nth-child(1)', 'Tool / Command'],
     ['#uso .tools-table thead th:nth-child(2)', 'What it does'],
@@ -114,7 +114,7 @@
     ['#planes .price-card:nth-child(1) .price-desc', 'Test the full checkpoint &amp; auditor workflow on a real repo — no credit card required.'],
     ['#planes .price-card:nth-child(1) .price-list li:nth-child(1)', '10 executions / day'],
     ['#planes .price-card:nth-child(1) .price-list li:nth-child(2)', 'Up to 25 total executions'],
-    ['#planes .price-card:nth-child(1) .price-list li:nth-child(3)', 'All 13 MCP tools + 16 agents (EN / ES / PT)'],
+    ['#planes .price-card:nth-child(1) .price-list li:nth-child(3)', 'All 15 MCP tools + 16 agents (EN / ES / PT)'],
     ['#planes .price-card:nth-child(1) .price-list li:nth-child(4)', 'Upgrade anytime keeping the same <code>QV_LICENSE_KEY</code>'],
     ['#planes .price-card:nth-child(1) .price-btn', 'Start Free Trial →'],
 

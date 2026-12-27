@@ -369,7 +369,7 @@
 
           <div class="code-panel">
             <div class="code-head">
-              <span>2 · En Terminal con IA: Antigravity (agy) y Claude Code</span>
+              <span>2 · Sin API Key (recomendado) en Antigravity (agy) / Claude Code</span>
               <button class="copy-btn" data-copy="#cmd-terminal">Copiar</button>
             </div>
             <pre id="cmd-terminal"><code># A) Antigravity CLI (agy) -&gt; guardar en ~/.gemini/config/mcp_config.json
@@ -379,26 +379,22 @@
       "url": "https://mcp.qualityvanguard.dev/mcp",
       "headers": {
         "X-QV-License-Key": "&lt;TU_QV_LICENSE_KEY&gt;",
-        "X-LLM-Provider": "gemini",
-        "X-LLM-Key": "&lt;TU_API_KEY&gt;",
         "X-HV-Lang": "es"
       }
     }
   }
 }
 
-# B) Claude Code en terminal (1 solo comando)
+# B) Claude Code en terminal (1 solo comando, sin X-LLM-Key)
 claude mcp add --transport http hilvanor https://mcp.qualityvanguard.dev/mcp \
   --header "X-QV-License-Key: &lt;TU_QV_LICENSE_KEY&gt;" \
-  --header "X-LLM-Provider: gemini" \
-  --header "X-LLM-Key: &lt;TU_API_KEY&gt;" \
   --header "X-HV-Lang: es"</code></pre>
           </div>
         </div>
 
         <div class="tools-ref">
-          <h3 class="tools-ref-title">3 · Catálogo de las 13 tools MCP: qué hace cada una y ejemplos reales</h3>
-          <p class="tools-ref-sub">Una vez conectado en VS Code, Cursor, Claude Code o <code>agy</code>, pedile a tu asistente cualquiera de estas tools en español o inglés:</p>
+          <h3 class="tools-ref-title">3 · Catálogo de las 15 tools MCP: qué hace cada una y ejemplos reales</h3>
+          <p class="tools-ref-sub">Una vez conectado en VS Code, Cursor, Claude Code o <code>agy</code>, pedile a tu asistente cualquiera de estas tools en español o inglés (1 persona operando con el rigor de un squad completo):</p>
           <div class="table-wrap">
             <table class="tools-table">
               <thead>
@@ -411,17 +407,17 @@ claude mcp add --transport http hilvanor https://mcp.qualityvanguard.dev/mcp \
               <tbody>
                 <tr>
                   <td><code>hv_cuenta</code></td>
-                  <td>Consulta tu plan, consumo diario/mensual, cambia el idioma (<code>es</code>/<code>en</code>/<code>pt</code>...) y devuelve el link del portal de facturación/baja (<strong>0 cuota, sin API key</strong>).</td>
-                  <td><em>"Usá <code>hv_cuenta</code> para ver mi consumo y cambiar el idioma a inglés (<code>lang: en</code>)."</em></td>
+                  <td>Consulta tu plan, consumo diario/mensual, cambia el idioma (<code>es</code>/<code>en</code>/<code>pt</code>...), genera link de upgrade (<code>upgradePlan</code>) o portal de facturación/baja (<strong>0 cuota, sin API key</strong>).</td>
+                  <td><em>"Usá <code>hv_cuenta</code> para ver mi consumo o pasar mi licencia al plan Team."</em></td>
                 </tr>
                 <tr>
                   <td><code>hv_contexto</code></td>
-                  <td>Onboarding inicial: entrevista o ingiere un <code>.md</code> / URL pública para consolidar reglas de negocio y estándares de tu empresa.</td>
-                  <td><em>"Ejecutá <code>hv_contexto</code> con nuestras reglas en <code>empresa/reglas.md</code>."</em></td>
+                  <td>Onboarding inicial: escanea tu repo automáticamente (dividiendo en 2–6 subagentes paralelos si supera 40 archivos) o ingiere un <code>.md</code> / URL pública, y entrega el contexto en documento, solo pantalla o formato a medida.</td>
+                  <td><em>"Ejecutá <code>hv_contexto</code>"</em> (te pregunta si escanear el repo y cómo querés el resultado).</td>
                 </tr>
                 <tr>
                   <td><code>hv_conectar_repos</code></td>
-                  <td>Pide acceso y convención de ramas para repos existentes o propone 3 nombres estándar Git + visibilidad + licencia para un repo nuevo.</td>
+                  <td>Pide acceso (<code>read</code>, <code>write-local</code> o <code>write+pr</code>) y convención de ramas para repos existentes o propone 3 nombres estándar Git + visibilidad + licencia para un repo nuevo.</td>
                   <td><em>"Corré <code>hv_conectar_repos</code> sobre mis repos <code>back</code> y <code>front</code>."</em></td>
                 </tr>
                 <tr>
@@ -465,17 +461,30 @@ claude mcp add --transport http hilvanor https://mcp.qualityvanguard.dev/mcp \
                   <td><em>"Corré <code>hv_planificar</code> con el análisis aprobado y las respuestas P1..P4."</em></td>
                 </tr>
                 <tr>
+                  <td><code>hv_materializar</code></td>
+                  <td>Ejecuta el agente desarrollador senior (<code>30-desarrollador</code>) para implementar un checkpoint/task respetando contratos, DRY y tests reales sin mocks vacíos.</td>
+                  <td><em>"Implementá <code>CP1</code> con <code>hv_materializar</code> respetando el contrato de la API."</em></td>
+                </tr>
+                <tr>
                   <td><code>hv_auditar_checkpoint</code></td>
-                  <td>Ejecuta en paralelo 3 auditores solo lectura (tests, checkpoint, seguridad) + escáner determinístico de secretos y devuelve SARIF 2.1.0.</td>
+                  <td>Ejecuta en paralelo 3 auditores solo lectura (tests, checkpoint, seguridad) + escáner determinístico de secretos (filtra lockfiles automáticamente) y devuelve SARIF 2.1.0.</td>
                   <td><em>"Auditá el <code>git diff</code> de <code>CP1</code> con <code>hv_auditar_checkpoint</code> antes de commitear."</em></td>
                 </tr>
                 <tr>
                   <td><code>hv_pr_check</code></td>
-                  <td>Audita cualquier Pull Request completo sin requerir <code>plan.json</code>, devolviendo veredicto, tabla Markdown y SARIF 2.1.0.</td>
+                  <td>Audita cualquier Pull Request completo sin requerir <code>plan.json</code> (filtra lockfiles automáticamente), devolviendo veredicto, tabla Markdown y SARIF 2.1.0.</td>
                   <td><em>"Corré <code>hv_pr_check</code> contra <code>origin/main</code> sobre esta rama."</em></td>
+                </tr>
+                <tr>
+                  <td><code>hv_entrega_pr</code></td>
+                  <td>Genera la descripción profesional del Pull Request y reporte para negocio: tabla <em>Esperado vs Observado</em>, changelog por checkpoint y plan de rollback (<code>git revert</code>).</td>
+                  <td><em>"Armá el cuerpo del PR y plan de rollback con <code>hv_entrega_pr</code>."</em></td>
                 </tr>
               </tbody>
             </table>
+          </div>
+          <div class="callout" style="margin-top:1.25rem;">
+            <strong>🤖 GitHub Action automática en cada PR (Teams &amp; Agencies):</strong> copiá nuestro workflow listo para usar (<a href="https://github.com/quality-vanguard-uy/hilvanor-docs/blob/main/examples/hilvanor-pr-check.yml" target="_blank" rel="noopener noreferrer" style="color:var(--amber);font-weight:600;"><code>examples/hilvanor-pr-check.yml</code> ↗</a>) en <code>.github/workflows/</code> para que Hilvanor audite cada Pull Request automáticamente, comente la tabla de los 3 revisores y suba <strong>SARIF 2.1.0</strong> a GitHub Code Scanning.
           </div>
         </div>
       </div>
@@ -484,9 +493,9 @@ claude mcp add --transport http hilvanor https://mcp.qualityvanguard.dev/mcp \
     <section id="planes" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="kicker">07 · Planes BYOK (sin límite de usuarios)</span>
-          <h2>Empezá gratis y escalá con tu propia API key</h2>
-          <p class="section-sub">Con <strong>BYOK (Bring Your Own Key)</strong> usás tu propia cuenta de Gemini, Claude u OpenAI: tus datos viajan bajo tu contrato corporativo, tu key nunca se guarda y no pagás sobrecargos por asiento.</p>
+          <span class="kicker">07 · Planes Simples (sin límite de usuarios)</span>
+          <h2>1 persona operando con el rigor de un squad completo</h2>
+          <p class="section-sub">Funciona directo en el chat de tu IDE a <strong>$0 de API key externa</strong>, o en modo <strong>BYOK opcional</strong> (Gemini, Claude, OpenAI) para CI/CD automático en GitHub Actions. Sin cobros por asiento.</p>
         </div>
 
         <div class="pricing-grid">
@@ -498,7 +507,7 @@ claude mcp add --transport http hilvanor https://mcp.qualityvanguard.dev/mcp \
             <ul class="price-list">
               <li>10 ejecuciones / día</li>
               <li>Hasta 25 ejecuciones totales</li>
-              <li>Las 13 tools MCP + 16 agentes (ES / EN)</li>
+              <li>Las 15 tools MCP + 16 agentes (ES / EN)</li>
               <li>Upgrade a pago conservando la misma <code>QV_LICENSE_KEY</code></li>
             </ul>
             <button type="button" class="btn btn-ghost price-btn js-plan-trigger" data-plan="trial">Obtener Trial Gratis →</button>
@@ -511,7 +520,7 @@ claude mcp add --transport http hilvanor https://mcp.qualityvanguard.dev/mcp \
             <p class="price-desc">Ideal para QA Leads, freelancers y desarrolladores independientes.</p>
             <ul class="price-list">
               <li><strong>35</strong> ejecuciones / día · 500 / mes</li>
-              <li>BYOK: Gemini, Claude u OpenAI</li>
+              <li>IDE nativo ($0 API) o BYOK opcional</li>
               <li>3 auditores solo lectura + escáner de secretos</li>
               <li>5 días de gracia ante fallo de cobro</li>
             </ul>
