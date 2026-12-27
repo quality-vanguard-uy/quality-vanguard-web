@@ -64,7 +64,7 @@
     ['#fullstack-sdlc .card:nth-child(3) h3', 'Databases &amp; Schemas'],
     ['#fullstack-sdlc .card:nth-child(3) p', 'Designs engines, data models, and migrations (PostgreSQL, MySQL, SQLite, Prisma/ORM) while blocking hallucinated SQL columns or undeclared env vars.'],
     ['#fullstack-sdlc .card:nth-child(4) h3', 'Docker, Jira &amp; Deploy'],
-    ['#fullstack-sdlc .card:nth-child(4) p', 'Publishes tasks to <strong>Jira, Linear, GitHub, or Azure DevOps</strong>, audits <code>Dockerfile</code>/skills, and plans CI/CD, hosting, and rollback with human gates (<code>hv_proponer_deploy</code>).'],
+    ['#fullstack-sdlc .card:nth-child(4) p', 'Publishes tasks to <strong>Jira, Linear, GitHub, or Azure DevOps</strong>, audits <code>Dockerfile</code>/skills, and plans CI/CD, env vars, runnable smoke checks, and code/data rollback with human gates (<code>hv_proponer_deploy</code>).'],
 
     ['#matriz .kicker', '03 · Senior QA criteria'],
     ['#matriz .section-head h2', 'Not everything should be automated. Critical flows are non-negotiable.'],

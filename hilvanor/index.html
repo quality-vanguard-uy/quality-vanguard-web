@@ -184,7 +184,7 @@
             <article class="card">
               <span class="card-num">OPS</span>
               <h3>Docker, Jira &amp; Deploy</h3>
-              <p>Publica tasks en <strong>Jira, Linear, GitHub o Azure DevOps</strong>, audita <code>Dockerfile</code>/skills y propone CI/CD, hosting y rollback con gate humano (<code>hv_proponer_deploy</code>).</p>
+              <p>Publica tasks en <strong>Jira, Linear, GitHub o Azure DevOps</strong>, audita <code>Dockerfile</code>/skills y planifica CI/CD, variables de entorno, smoke checks y rollback código/datos con gate humano (<code>hv_proponer_deploy</code>).</p>
             </article>
           </div>
         </div>
@@ -432,8 +432,8 @@ claude mcp add --transport http hilvanor https://mcp.qualityvanguard.dev/mcp \
                 </tr>
                 <tr>
                   <td><code>hv_proponer_deploy</code></td>
-                  <td>Propone 3 opciones rankeadas + #4 a medida de hosting, CI/CD con aprobación humana, rollback y checklist Pre-Deploy (nunca auto-deploya).</td>
-                  <td><em>"Corré <code>hv_proponer_deploy</code> para API Node + front Vite con bajo costo."</em></td>
+                  <td>Detecta infra existente vs greenfield, analiza opcionalmente el diff pre-release (env vars y migraciones BD), entrega smoke checks ejecutables, rollback código/datos y CI/CD con gate humano (nunca auto-deploya).</td>
+                  <td><em>"Corré <code>hv_proponer_deploy</code> sobre este diff pre-release para validar env vars, smoke checks y rollback."</em></td>
                 </tr>
                 <tr>
                   <td><code>hv_proponer_skills</code></td>
