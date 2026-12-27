@@ -271,42 +271,42 @@
         <div class="reviewers-grid">
           <article class="rev-card">
             <div class="rev-head">
-              <code>15-revisor-analisis</code>
+              <code>Revisor de Análisis</code>
               <span class="rev-stage">Etapa: Análisis</span>
             </div>
             <p>Bloquea criterios vagos sin <code>[PENDIENTE: P#]</code>, supuestos inventados, exclusiones unilaterales de alcance o condicionales sin caso por defecto.</p>
           </article>
           <article class="rev-card">
             <div class="rev-head">
-              <code>25-revisor-plan</code>
+              <code>Revisor de Plan</code>
               <span class="rev-stage">Etapa: Plan</span>
             </div>
             <p>Valida la <code>matrizPruebas</code>, coherencia de contratos HTTP/JSON entre repos, pirámide de pruebas y archivos existentes en <code>git ls-files</code>.</p>
           </article>
           <article class="rev-card">
             <div class="rev-head">
-              <code>35-auditor-tests</code>
+              <code>Auditor de Tests</code>
               <span class="rev-stage">Checkpoint · Gate</span>
             </div>
             <p>Detecta tests tautológicos que solo validan mocks, falta de casos negativos, <code>waitForTimeout</code>, selectores CSS frágiles o tests salteados (<code>.skip</code>).</p>
           </article>
           <article class="rev-card">
             <div class="rev-head">
-              <code>40-revisor-checkpoint</code>
+              <code>Revisor de Checkpoint</code>
               <span class="rev-stage">Checkpoint · Gate</span>
             </div>
             <p>Contrasta el <code>git diff</code> completo contra <code>PLAN.md</code> y el repo real para bloquear endpoints, JSON, columnas SQL, variables de entorno o métodos sin respaldo.</p>
           </article>
           <article class="rev-card">
             <div class="rev-head">
-              <code>45-revisor-seguridad</code>
+              <code>Revisor de Seguridad</code>
               <span class="rev-stage">Checkpoint · Gate</span>
             </div>
             <p>Inspecciona secretos hardcodeados, inyección SQL/comandos, XSS, exposición de PII en logs o respuestas y cumplimiento de reglas de negocio.</p>
           </article>
           <article class="rev-card">
             <div class="rev-head">
-              <code>05-triage</code>
+              <code>Especialista de Triage</code>
               <span class="rev-stage">Diagnóstico</span>
             </div>
             <p>Clasifica fallos en <code>bug_producto</code>, <code>test_fragil</code>, <code>ambiente_datos</code> o <code>regresion_contrato</code> antes de abrir un fix.</p>
@@ -467,7 +467,7 @@ claude mcp add --transport http hilvanor https://mcp.qualityvanguard.dev/mcp \
                 </tr>
                 <tr>
                   <td><code>hv_materializar</code></td>
-                  <td>Ejecuta el agente desarrollador senior (<code>30-desarrollador</code>) para implementar un checkpoint/task respetando contratos, DRY y tests reales sin mocks vacíos.</td>
+                  <td>Ejecuta el agente desarrollador senior para implementar un checkpoint/task respetando contratos, DRY y tests reales sin mocks vacíos.</td>
                   <td><em>"Implementá <code>CP1</code> con <code>hv_materializar</code> respetando el contrato de la API."</em></td>
                 </tr>
                 <tr>
