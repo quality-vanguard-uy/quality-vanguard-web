@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=4" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -54,12 +54,18 @@
         <span class="brand-text">Quality Vanguard</span>
         <span class="brand-sub" data-i18n="brandSub">QA Engineering</span>
       </a>
-      <nav class="nav" aria-label="Principal">
+      <div class="topbar-mobile-actions">
+        <button type="button" id="lang-toggle" class="lang-btn" aria-label="Cambiar idioma">EN</button>
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="primary-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav class="nav" id="primary-nav" aria-label="Principal">
         <a href="#servicios" data-i18n="navServices">Servicios</a>
         <a href="#metodologia" data-i18n="navMethod">Metodología</a>
         <a href="#stack" data-i18n="navStack">Stack</a>
+        <a href="#contacto" data-i18n="navContact">Contacto</a>
         <a href="https://hilvanor.qualityvanguard.dev/" class="nav-product">Hilvanor <span class="badge-new">MCP</span></a>
-        <button type="button" id="lang-toggle" class="lang-btn" aria-label="Cambiar idioma">EN</button>
         <a href="https://hilvanor.qualityvanguard.dev/#planes" class="nav-cta" data-i18n="navCta">Probar Hilvanor →</a>
       </nav>
     </div>
@@ -267,16 +273,45 @@
 
     <!-- Contacto -->
     <section id="contacto" class="cta-section">
-      <div class="container cta-box">
-        <div>
+      <div class="container cta-box contact-grid">
+        <div class="contact-info">
           <span class="kicker" data-i18n="ctaKicker">Hablemos</span>
           <h2 data-i18n="ctaTitle">¿Querés elevar la calidad de tus releases o implementar Hilvanor en tu equipo?</h2>
           <p data-i18n="ctaDesc">Coordinemos una demo técnica de 20 minutos sobre un flujo real de tu producto — sin compromiso.</p>
+          <div class="cta-actions contact-links">
+            <a href="https://www.linkedin.com/company/quality-vanguard-automation/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" data-i18n="ctaBtn">Escribir en LinkedIn ↗</a>
+            <a href="mailto:soporte@qualityvanguard.dev" class="btn btn-ghost">soporte@qualityvanguard.dev</a>
+          </div>
         </div>
-        <div class="cta-actions">
-          <a href="https://www.linkedin.com/company/quality-vanguard-automation/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="ctaBtn">Escribir en LinkedIn ↗</a>
-          <a href="mailto:soporte@qualityvanguard.dev" class="btn btn-ghost">soporte@qualityvanguard.dev</a>
-        </div>
+
+        <form id="qv-contact-form" class="contact-form" novalidate>
+          <input type="text" name="website" class="sr-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="form-row-2">
+            <label class="field">
+              <span data-i18n="cfName">Nombre</span>
+              <input type="text" name="nombre" required minlength="2" maxlength="80" placeholder="Ej. Martín Pérez" data-i18n-ph="cfNamePh" />
+            </label>
+            <label class="field">
+              <span data-i18n="cfEmail">Email</span>
+              <input type="email" name="email" required placeholder="tu@empresa.com" data-i18n-ph="cfEmailPh" />
+            </label>
+          </div>
+          <label class="field">
+            <span data-i18n="cfReason">Motivo</span>
+            <select name="motivo">
+              <option value="Consultoría QA / Automatización" data-i18n="cfOpt1">Consultoría QA / Automatización</option>
+              <option value="Demo Hilvanor (Team / Agency)" data-i18n="cfOpt2">Demo Hilvanor (Team / Agency)</option>
+              <option value="Dudas técnicas / Soporte" data-i18n="cfOpt3">Dudas técnicas / Soporte</option>
+              <option value="Otro" data-i18n="cfOpt4">Otro</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-i18n="cfMsg">Mensaje</span>
+            <textarea name="mensaje" rows="4" required minlength="10" maxlength="2000" placeholder="Contanos brevemente tu proyecto, stack o consulta..." data-i18n-ph="cfMsgPh"></textarea>
+          </label>
+          <button type="submit" id="qv-contact-submit" class="btn btn-primary" data-i18n="cfSubmit">Enviar mensaje →</button>
+          <p id="qv-contact-status" class="form-status" role="status" aria-live="polite" hidden></p>
+        </form>
       </div>
     </section>
   </main>
@@ -295,6 +330,6 @@
     </div>
   </footer>
 
-  <script src="./app.js"></script>
+  <script src="./app.js?v=4"></script>
 </body>
 </html>

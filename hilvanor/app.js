@@ -414,4 +414,19 @@ const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
     resultBox.hidden = false;
     modal.hidden = false;
   };
+
+  // Menú mobile responsive (hamburger drawer)
+  const navToggle = document.getElementById('nav-toggle');
+  const primaryNav = document.getElementById('primary-nav');
+  if (navToggle && primaryNav) {
+    const setMenuOpen = (open) => {
+      primaryNav.classList.toggle('is-open', open);
+      navToggle.classList.toggle('is-open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+      navToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    };
+    navToggle.addEventListener('click', () => setMenuOpen(!primaryNav.classList.contains('is-open')));
+    primaryNav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenuOpen(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenuOpen(false); });
+  }
 })();

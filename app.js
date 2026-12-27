@@ -4,6 +4,7 @@ const I18N = {
     navServices: 'Services',
     navMethod: 'Methodology',
     navStack: 'Stack',
+    navContact: 'Contact',
     navCta: 'Try Hilvanor →',
     heroEyebrow: 'Uruguay → Global · QA Automation & Quality Engineering',
     heroTitle: 'Software quality that is <em>measurable</em>, automated, and free of false greens.',
@@ -48,12 +49,29 @@ const I18N = {
     ctaTitle: 'Ready to raise your release quality or adopt Hilvanor across your repos?',
     ctaDesc: 'Book a 20-minute technical demo on a real workflow from your product — no strings attached.',
     ctaBtn: 'Message on LinkedIn ↗',
+    cfName: 'Name',
+    cfNamePh: 'e.g. Alex Taylor',
+    cfEmail: 'Email',
+    cfEmailPh: 'you@company.com',
+    cfReason: 'Topic',
+    cfOpt1: 'QA Consulting / Automation',
+    cfOpt2: 'Hilvanor Demo (Team / Agency)',
+    cfOpt3: 'Technical Questions / Support',
+    cfOpt4: 'Other',
+    cfMsg: 'Message',
+    cfMsgPh: 'Tell us briefly about your project, stack, or question...',
+    cfSubmit: 'Send message →',
+    cfSending: 'Sending...',
+    cfOk: 'Message sent! We will reply shortly to your email.',
+    cfErr: 'Could not send message. Please check your details or email soporte@qualityvanguard.dev.',
   },
 };
 
 const esCache = {};
+const esPhCache = {};
 document.querySelectorAll('[data-i18n]').forEach((el) => { esCache[el.dataset.i18n] = el.textContent; });
 document.querySelectorAll('[data-i18n-html]').forEach((el) => { esCache[el.dataset.i18nHtml] = el.innerHTML; });
+document.querySelectorAll('[data-i18n-ph]').forEach((el) => { esPhCache[el.dataset.i18nPh] = el.getAttribute('placeholder') || ''; });
 
 let currentLang = localStorage.getItem('qv_lang') || (navigator.language?.toLowerCase().startsWith('en') ? 'en' : 'es');
 const toggleBtn = document.getElementById('lang-toggle');
@@ -72,12 +90,93 @@ function applyLang(lang) {
     const k = el.dataset.i18nHtml;
     if (dict[k]) el.innerHTML = dict[k];
   });
+  document.querySelectorAll('[data-i18n-ph]').forEach((el) => {
+    const k = el.dataset.i18nPh;
+    const val = lang === 'en' ? I18N.en[k] : esPhCache[k];
+    if (val) el.setAttribute('placeholder', val);
+  });
 }
 
 if (toggleBtn) {
   toggleBtn.addEventListener('click', () => applyLang(currentLang === 'en' ? 'es' : 'en'));
 }
 if (currentLang === 'en') applyLang('en');
+
+// Menú mobile responsive (hamburger drawer)
+(function initMobileNav() {
+  const navToggle = document.getElementById('nav-toggle');
+  const nav = document.getElementById('primary-nav');
+  if (!navToggle || !nav) return;
+
+  const setOpen = (open) => {
+    nav.classList.toggle('is-open', open);
+    navToggle.classList.toggle('is-open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  };
+
+  navToggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
+  nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+})();
+
+// Formulario de contacto -> Worker /public/contact (Resend)
+(function initContactForm() {
+  const form = document.getElementById('qv-contact-form');
+  const submitBtn = document.getElementById('qv-contact-submit');
+  const statusEl = document.getElementById('qv-contact-status');
+  if (!form || !submitBtn || !statusEl) return;
+
+  const showStatus = (msg, ok) => {
+    statusEl.textContent = msg;
+    statusEl.className = `form-status ${ok ? 'ok' : 'err'}`;
+    statusEl.hidden = false;
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const isEn = currentLang === 'en';
+    const fd = new FormData(form);
+    const payload = {
+      nombre: String(fd.get('nombre') || '').trim(),
+      email: String(fd.get('email') || '').trim(),
+      motivo: String(fd.get('motivo') || '').trim(),
+      mensaje: String(fd.get('mensaje') || '').trim(),
+      website: String(fd.get('website') || '').trim(),
+      lang: currentLang,
+    };
+
+    if (payload.nombre.length < 2 || !payload.email.includes('@') || payload.mensaje.length < 10) {
+      showStatus(isEn ? I18N.en.cfErr : 'Revisá tu nombre, email y que el mensaje tenga al menos 10 caracteres.', false);
+      return;
+    }
+
+    const origLabel = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = isEn ? I18N.en.cfSending : 'Enviando...';
+    statusEl.hidden = true;
+
+    try {
+      const r = await fetch('https://mcp.qualityvanguard.dev/public/contact', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok || !data.ok) {
+        showStatus(data.error || (isEn ? I18N.en.cfErr : 'No pudimos enviar el mensaje. Escribinos a soporte@qualityvanguard.dev.'), false);
+        return;
+      }
+      form.reset();
+      showStatus(isEn ? I18N.en.cfOk : '¡Mensaje enviado! Te respondemos a la brevedad en tu correo.', true);
+    } catch {
+      showStatus(isEn ? I18N.en.cfErr : 'Error de conexión. Escribinos a soporte@qualityvanguard.dev.', false);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = origLabel;
+    }
+  });
+})();
 
 (function trackVisit() {
   const h = location.hostname;

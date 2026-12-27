@@ -95,7 +95,33 @@ body {
 .brand-text { font-weight: 700; letter-spacing: -0.02em; font-size: 1.05rem; }
 .brand-sub { color: var(--muted); font-size: 0.8rem; border-left: 1px solid var(--border-strong); padding-left: 0.65rem; }
 
-.nav { display: flex; align-items: center; gap: 1.25rem; }
+.nav { display: flex; align-items: center; gap: 1.25rem; margin-left: auto; }
+.topbar-mobile-actions { display: inline-flex; align-items: center; gap: 0.5rem; order: 3; }
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  cursor: pointer;
+  padding: 0;
+}
+.nav-toggle span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.nav-toggle.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle.is-open span:nth-child(2) { opacity: 0; }
+.nav-toggle.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 .nav a { color: var(--muted); text-decoration: none; font-size: 0.88rem; font-weight: 500; transition: color 0.15s; }
 .nav a:hover { color: var(--text); }
 .nav .nav-cta {
@@ -569,7 +595,39 @@ code {
   .hero-grid, .matrix-layout, .usage-grid, .cta-box { grid-template-columns: 1fr; flex-direction: column; align-items: flex-start; }
   .cta-actions { align-items: flex-start; }
   .cards-4, .pipeline, .reviewers-grid, .impact-grid, .pricing-grid { grid-template-columns: 1fr; }
-  .nav { display: none; }
+  .nav-toggle { display: inline-flex; }
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.15rem;
+    background: rgba(11, 14, 17, 0.98);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border-strong);
+    padding: 0.75rem 1.25rem 1.15rem;
+    box-shadow: 0 22px 44px rgba(0, 0, 0, 0.58);
+    margin-left: 0;
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+  }
+  .nav.is-open { display: flex; }
+  .nav a {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.96rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  .nav a:last-child { border-bottom: none; }
+  .nav .nav-cta {
+    margin-top: 0.55rem;
+    text-align: center;
+    padding: 0.75rem 1rem;
+    border-color: var(--amber);
+    color: var(--amber);
+  }
   .brand-sub { display: none; }
 }
 

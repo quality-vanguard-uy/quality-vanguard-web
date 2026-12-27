@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=4">
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
@@ -30,7 +30,13 @@
         <span class="brand-text">Hilvanor</span>
         <span class="brand-sub">← Quality Vanguard</span>
       </a>
-      <nav class="nav" aria-label="Navegación principal">
+      <div class="topbar-mobile-actions">
+        <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Switch language">EN</button>
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="primary-nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <nav class="nav" id="primary-nav" aria-label="Navegación principal">
         <a href="#problema">Por qué importa</a>
         <a href="#flujo">Flujo</a>
         <a href="#matriz">Matriz QA</a>
@@ -39,7 +45,6 @@
         <a href="#planes">Planes</a>
         <a href="#planes" class="js-plan-trigger" data-plan="recover" onclick="event.preventDefault()">Recuperar key</a>
         <a href="#uso" class="nav-cta">Cómo se usa</a>
-        <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Switch language">EN</button>
       </nav>
     </div>
   </header>
@@ -651,8 +656,8 @@ claude mcp add --transport http hilvanor https://mcp.qualityvanguard.dev/mcp \
     </div>
   </div>
 
-  <script src="./app.js?v=3"></script>
-  <script src="./i18n.js?v=2"></script>
+  <script src="./app.js?v=4"></script>
+  <script src="./i18n.js?v=4"></script>
   <script>
     (function () {
       var h = location.hostname;
