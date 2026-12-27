@@ -78,3 +78,13 @@ if (toggleBtn) {
   toggleBtn.addEventListener('click', () => applyLang(currentLang === 'en' ? 'es' : 'en'));
 }
 if (currentLang === 'en') applyLang('en');
+
+(function trackVisit() {
+  const h = location.hostname;
+  if (location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1') return;
+  const payload = JSON.stringify({ site: 'qualityvanguard', path: location.pathname });
+  try {
+    if (navigator.sendBeacon) navigator.sendBeacon('https://mcp.qualityvanguard.dev/public/visit', payload);
+    else fetch('https://mcp.qualityvanguard.dev/public/visit', { method: 'POST', body: payload, keepalive: true }).catch(() => {});
+  } catch {}
+})();

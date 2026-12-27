@@ -653,5 +653,16 @@ claude mcp add --transport http hilvanor https://mcp.qualityvanguard.dev/mcp \
 
   <script src="./app.js?v=3"></script>
   <script src="./i18n.js?v=2"></script>
+  <script>
+    (function () {
+      var h = location.hostname;
+      if (location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1') return;
+      var payload = JSON.stringify({ site: 'hilvanor', path: location.pathname });
+      try {
+        if (navigator.sendBeacon) navigator.sendBeacon('https://mcp.qualityvanguard.dev/public/visit', payload);
+        else fetch('https://mcp.qualityvanguard.dev/public/visit', { method: 'POST', body: payload, keepalive: true }).catch(function () {});
+      } catch (e) {}
+    })();
+  </script>
 </body>
 </html>
