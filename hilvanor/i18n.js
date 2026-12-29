@@ -115,7 +115,7 @@
     useSub: 'Zero extra API key in your IDE, or bring your own key (BYOK: Gemini, Anthropic, or OpenAI). Encrypted in transit and never stored.',
     useH1: '1 · No API key (recommended) · VS Code / Cursor / Antigravity',
     useH2: '2 · Claude Code or BYOK (CI/CD in GitHub Actions)',
-    useGhHint: '🤖 <strong>Automated GitHub Action on every PR:</strong> copy <a href="https://github.com/quality-vanguard-uy/hilvanor-docs/blob/main/examples/hilvanor-pr-check.yml" target="_blank" rel="noopener noreferrer" style="color:var(--primary);text-decoration:underline"><code>examples/hilvanor-pr-check.yml</code> ↗</a> into <code>.github/workflows/</code> to post 3-auditor tables and upload <strong>SARIF 2.1.0</strong> to GitHub Code Scanning.',
+    useGhHint: '🤖 <strong>Official GitHub Action on every PR:</strong> install from <a href="https://github.com/marketplace/actions/hilvanor-ai-pr-check-qa-security-sarif" target="_blank" rel="noopener noreferrer" style="color:var(--primary);text-decoration:underline"><strong>GitHub Marketplace (Hilvanor AI PR Check)</strong> ↗</a> to post 3-auditor tables and upload <strong>SARIF 2.1.0</strong> to GitHub Code Scanning (or use the <a href="https://github.com/quality-vanguard-uy/hilvanor-docs/blob/main/examples/hilvanor-pr-check.yml" target="_blank" rel="noopener noreferrer" style="color:var(--on-muted);text-decoration:underline">manual workflow</a>).',
     plnKicker: '06 · Simple pricing',
     plnTitle: 'Unlimited team seats.',
     plnSub: 'Run natively in your IDE chat at <strong style="color:var(--on-surface)">$0 extra AI API key</strong>, or use optional BYOK for automated CI/CD in GitHub Actions.',
