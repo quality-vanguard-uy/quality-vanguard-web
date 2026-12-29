@@ -99,7 +99,7 @@ document.querySelectorAll('.copy-btn').forEach((btn) => {
   });
 });
 
-// --- Billing banners (?billing=success | ?billing=cancel) para Stripe Checkout ---
+// --- Billing banners (?billing=success | ?billing=cancel) para Polar Checkout ---
 function mostrarBannerBilling(tipo, mensaje) {
   const banner = document.getElementById('billing-banner');
   const text = document.getElementById('billing-banner-text');
@@ -139,7 +139,7 @@ function limpiarQueryBilling() {
   }
 })();
 
-// --- Autoservicio Trial, Checkout Stripe & Recuperación de Licencia ---
+// --- Autoservicio Trial, Checkout Polar & Recuperación de Licencia ---
 const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
 
 (function initSelfService() {
