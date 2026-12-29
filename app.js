@@ -1,54 +1,115 @@
+document.documentElement.classList.add('js');
+
+// Tema oscuro / claro
+const root = document.documentElement;
+const savedTheme = localStorage.getItem('qv-theme');
+if (savedTheme === 'light' || savedTheme === 'dark') root.dataset.theme = savedTheme;
+document.getElementById('theme')?.addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('qv-theme', root.dataset.theme);
+});
+
+// Revelado al hacer scroll
+const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+// Resplandor que sigue al cursor en tarjetas
+document.querySelectorAll('.card').forEach((c) => c.addEventListener('pointermove', (e) => {
+  const r = c.getBoundingClientRect();
+  c.style.setProperty('--mx', `${e.clientX - r.left}px`);
+  c.style.setProperty('--my', `${e.clientY - r.top}px`);
+}));
+
+// Menú móvil responsive
+(function initMobileNav() {
+  const burger = document.getElementById('burger');
+  const mnav = document.getElementById('mnav');
+  if (!burger || !mnav) return;
+
+  const closeMenu = () => {
+    mnav.classList.remove('open');
+    burger.textContent = '☰';
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'Abrir menú');
+  };
+
+  burger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const o = mnav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', String(o));
+    burger.setAttribute('aria-label', o ? 'Cerrar menú' : 'Abrir menú');
+    burger.textContent = o ? '✕' : '☰';
+  });
+  mnav.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
+  document.addEventListener('click', (e) => {
+    if (mnav.classList.contains('open') && !mnav.contains(e.target) && e.target !== burger) closeMenu();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mnav.classList.contains('open')) { closeMenu(); burger.focus(); }
+  });
+})();
+
+// Selector bilingüe ES / EN
 const I18N = {
   en: {
-    brandSub: 'QA Engineering',
     navServices: 'Services',
     navMethod: 'Methodology',
     navStack: 'Stack',
     navContact: 'Contact',
-    navCta: 'Try Hilvanor →',
-    heroEyebrow: 'Uruguay → Global · QA Automation & Quality Engineering',
-    heroTitle: 'Software quality that is <em>measurable</em>, automated, and free of false greens.',
-    heroLead: 'We architect E2E, API, and CI/CD test suites with Playwright, Cypress, and POM/DRY standards for engineering teams shipping fast without breaking production.',
-    heroBtnProduct: 'Explore Hilvanor MCP →',
-    heroBtnConsult: 'QA Consulting',
+    navServicesM: 'Services',
+    navMethodM: 'Methodology',
+    navStackM: 'Stack',
+    navContactM: 'Contact',
+    heroEyebrow: 'Automation & Quality Engineering',
+    heroTitle: 'Software quality that is <em>measurable</em>, without false greens.',
+    heroLead: 'We architect <strong>E2E, API, and CI/CD</strong> test suites with Playwright, Cypress, and POM/DRY standards for teams shipping fast <strong>without breaking production</strong>.',
+    heroBtnConsult: 'Request an audit',
+    heroBtnProduct: 'Explore Hilvanor MCP',
+    gateAud: '3/3 read-only approved',
+    gateFoot: 'Ready for human release ✓',
     m1: 'Balanced test pyramid with real ROI',
-    m2: 'Automated Quality Gates on every PR',
-    m3: '16 agents & 15 MCP tools in VS Code / Cursor',
-    srvKicker: '01 · Professional Services',
-    srvTitle: 'Quality engineering built to scale with your product',
-    srvSub: 'We partner with startups, product teams, and software factories from test strategy to reliable automated suites running on every Pull Request.',
+    m2: 'Automated quality gates on every PR',
+    m3: '16 agents & 15 tools in VS Code & Cursor',
+    srvKicker: '01 · Professional services',
+    srvTitle: 'Quality engineering that scales with your product.',
+    srvSub: 'We partner with startups, product teams, and software factories from initial strategy to reliable suites running on every Pull Request.',
     s1Title: 'Test Automation',
-    s1Desc: 'Maintainable frameworks from scratch or suite refactoring with Playwright, Cypress, and Selenium using Page Object Model (POM), fixtures, and DRY principles.',
+    s1Desc: 'Maintainable frameworks from scratch or suite refactoring with Playwright, Cypress, and Selenium using Page Object Model, fixtures, and DRY.',
     s2Title: 'E2E & API Contract Testing',
-    s2Desc: 'End-to-end coverage of critical web/mobile flows and strict HTTP/JSON contract validation with Supertest, Vitest, PactumJS, and Zod/OpenAPI schemas.',
+    s2Desc: 'End-to-end coverage of critical journeys and strict HTTP/JSON contract validation with Supertest, Vitest, PactumJS, and Zod/OpenAPI schemas.',
+    s2Tag1: 'Critical E2E',
     s3Title: 'CI/CD Quality Gates',
-    s3Desc: 'Automated tests, HTML/JUnit reports, and SARIF 2.1.0 security alerts wired into GitHub Actions, GitLab CI, and Azure DevOps with parallel execution.',
+    s3Desc: 'Automated tests, HTML/JUnit reports, and SARIF 2.1.0 security alerts in GitHub Actions, GitLab CI, and Azure DevOps with parallel execution.',
     s4Title: 'QA Consulting & AI Governance',
-    s4Desc: 'Quality audits, flakiness elimination, business criticality matrices, and safe AI-assisted engineering with read-only review gates.',
-    hilKicker: '02 · Flagship Product',
-    hilTitle: 'Meet <em>Hilvanor</em>: checkpoint-driven engineering & QA governance',
-    hilDesc: 'Our Remote MCP Server and CLI bringing Quality Vanguard discipline directly into VS Code, Cursor, Claude, and Antigravity. Zero invented assumptions, criticality-driven test plans, 3 read-only auditors in parallel, and a deterministic secret scanner.',
-    hilLi1: '16 specialized agents and 15 MCP tools (EN / ES + multi-language).',
-    hilLi2: 'Native IDE mode ($0 extra AI API key) or optional BYOK (Gemini, Claude, OpenAI) with zero per-seat markup.',
-    hilLi3: 'Free 3-day trial with no credit card, plus Solo ($10), Team ($39), and Agency ($129) plans.',
-    hilBtnDocs: 'Explore Hilvanor →',
-    hilBtnTrial: 'Start Free Trial',
-    metKicker: '03 · How We Work',
-    metTitle: 'Less bureaucracy, real evidence on every release',
-    mStep1T: 'Risk & Criticality Audit',
-    mStep1D: 'We map your architecture and critical business journeys so automation protects revenue and stability first.',
-    mStep2T: 'Clean Architecture',
-    mStep2D: 'We propose 3 ranked technical options tailored to your stack and build a modular POM + DRY foundation.',
-    mStep3T: 'CI/CD Integration',
-    mStep3D: 'We wire the suite into your PR pipeline with parallel execution, crisp evidence, and clear merge gates.',
-    mStep4T: 'Handover & Autonomy',
-    mStep4D: 'We deliver living documentation, custom Agent Skills, and team enablement so you own your quality stack.',
-    stkKicker: '04 · Tech Ecosystem',
-    stkTitle: 'Technologies we run in production',
+    s4Desc: 'Quality audits, flakiness elimination, business criticality matrices, and safe AI agent adoption with read-only review gates.',
+    s4Tag1: 'QA Audit',
+    s4Tag2: 'Zero flakiness',
+    s4Tag4: 'Mentoring',
+    hilKicker: '02 · Flagship product',
+    hilTitle: 'Meet Hilvanor.',
+    hilDesc: 'Our Remote MCP server bringing Quality Vanguard discipline into <strong>VS Code, Cursor, Claude, and Antigravity</strong>: zero-assumption analysis, checkpoint planning, and 3 read-only PR auditors.',
+    hilBtnDocs: 'Explore Hilvanor',
+    hilBtnTrial: 'Free 3-day trial',
+    hilSpec2: 'Read-only auditors',
+    hilSpec3: 'Security layer',
+    metKicker: '03 · How we work',
+    metTitle: 'Less bureaucracy, real evidence on every release.',
+    mStep1T: 'Risk & criticality audit',
+    mStep1D: 'We map your architecture and critical journeys so automation protects revenue and stability first.',
+    mStep2T: 'Clean architecture',
+    mStep2D: '3 technical options tailored to your team’s stack and a modular POM + DRY foundation.',
+    mStep3T: 'CI/CD integration',
+    mStep3D: 'Wired into your PR pipeline with parallel execution, automated evidence, and clear merge gates.',
+    mStep4T: 'Handover & autonomy',
+    mStep4D: 'Living documentation, custom Agent Skills, and team training so you own quality independently.',
+    stkKicker: '04 · Tech ecosystem',
+    stkTitle: 'Technologies we run in production.',
     ctaKicker: 'Let’s talk',
-    ctaTitle: 'Ready to raise your release quality or adopt Hilvanor across your repos?',
-    ctaDesc: 'Book a 20-minute technical demo on a real workflow from your product — no strings attached.',
-    ctaBtn: 'Message on LinkedIn ↗',
+    ctaTitle: 'Ready to raise your release quality?',
+    ctaDesc: 'Book a 20-minute technical demo on a real workflow from your product. No strings attached.',
+    ctaBtn: 'LinkedIn ↗',
     cfName: 'Name',
     cfNamePh: 'e.g. Alex Taylor',
     cfEmail: 'Email',
@@ -59,7 +120,7 @@ const I18N = {
     cfOpt3: 'Technical Questions / Support',
     cfOpt4: 'Other',
     cfMsg: 'Message',
-    cfMsgPh: 'Tell us briefly about your project, stack, or question...',
+    cfMsgPh: 'Tell us briefly about your project, stack, or question…',
     cfSubmit: 'Send message →',
     cfSending: 'Sending...',
     cfOk: 'Message sent! We will reply shortly to your email.',
@@ -73,7 +134,10 @@ document.querySelectorAll('[data-i18n]').forEach((el) => { esCache[el.dataset.i1
 document.querySelectorAll('[data-i18n-html]').forEach((el) => { esCache[el.dataset.i18nHtml] = el.innerHTML; });
 document.querySelectorAll('[data-i18n-ph]').forEach((el) => { esPhCache[el.dataset.i18nPh] = el.getAttribute('placeholder') || ''; });
 
-let currentLang = localStorage.getItem('qv_lang') || (navigator.language?.toLowerCase().startsWith('en') ? 'en' : 'es');
+const urlLang = new URLSearchParams(window.location.search).get('lang');
+let currentLang = (urlLang === 'en' || urlLang === 'es')
+  ? urlLang
+  : (localStorage.getItem('qv_lang') || 'es');
 const toggleBtn = document.getElementById('lang-toggle');
 
 function applyLang(lang) {
@@ -101,24 +165,6 @@ if (toggleBtn) {
   toggleBtn.addEventListener('click', () => applyLang(currentLang === 'en' ? 'es' : 'en'));
 }
 if (currentLang === 'en') applyLang('en');
-
-// Menú mobile responsive (hamburger drawer)
-(function initMobileNav() {
-  const navToggle = document.getElementById('nav-toggle');
-  const nav = document.getElementById('primary-nav');
-  if (!navToggle || !nav) return;
-
-  const setOpen = (open) => {
-    nav.classList.toggle('is-open', open);
-    navToggle.classList.toggle('is-open', open);
-    navToggle.setAttribute('aria-expanded', String(open));
-    navToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-  };
-
-  navToggle.addEventListener('click', () => setOpen(!nav.classList.contains('is-open')));
-  nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
-})();
 
 // Formulario de contacto -> Worker /public/contact (Resend)
 (function initContactForm() {
@@ -178,6 +224,7 @@ if (currentLang === 'en') applyLang('en');
   });
 })();
 
+// Beacon anónimo de visitas
 (function trackVisit() {
   const h = location.hostname;
   if (location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1') return;

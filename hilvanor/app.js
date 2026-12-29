@@ -1,111 +1,89 @@
-const SAMPLES = {
-  analisis: `<span class="tok-dim">$ hv analizar @requerimiento.md</span>
+document.documentElement.classList.add('js');
 
-# Visualización del valor de cada cuota antes de confirmar
+// Tema oscuro / claro
+const root = document.documentElement;
+const savedTheme = localStorage.getItem('qv-theme');
+if (savedTheme === 'light' || savedTheme === 'dark') root.dataset.theme = savedTheme;
+document.getElementById('theme')?.addEventListener('click', () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('qv-theme', root.dataset.theme);
+});
 
-## Criterios de aceptación
-- CA1: El cliente visualiza 1, 3 y 6 cuotas sin interés en <span class="tok-warn">[PENDIENTE: P1]</span>.
-- CA2: El valor se calcula sobre el monto base <span class="tok-warn">[PENDIENTE: P2]</span> con regla de redondeo <span class="tok-warn">[PENDIENTE: P3]</span>.
-- CA3: Si no cumple elegibilidad, aplica comportamiento por defecto <span class="tok-warn">[PENDIENTE: P4]</span>.
+// Revelado al hacer scroll
+const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
 
-## Preguntas para cliente / negocio
-- P1 <span class="tok-err">[BLOQUEANTE]</span>: ¿En qué pantalla se muestra y con qué formato?
-- P2 <span class="tok-err">[BLOQUEANTE]</span>: ¿Se calcula sobre subtotal o total final?
+// Resplandor que sigue al cursor en tarjetas
+document.querySelectorAll('.card').forEach((c) => c.addEventListener('pointermove', (e) => {
+  const r = c.getBoundingClientRect();
+  c.style.setProperty('--mx', `${e.clientX - r.left}px`);
+  c.style.setProperty('--my', `${e.clientY - r.top}px`);
+}));
 
-## Preguntas para equipo técnico
-- P5 <span class="tok-ok">[no bloqueante]</span>: ¿Qué módulos y cobertura de tests aplican?`,
-
-  reviewer: `<span class="tok-dim">$ hv materializar --checkpoint CP1</span>
-=== Checkpoint CP1: Backend de cuotas y API tests ===
-  ✓ T1 [back] implementada y verificada (node --test: PASS)
-  ✓ T3 [qa]   implementada — pendiente de auditores solo lectura
-
-Despachando auditores (solo lectura · nivel Opus)...
-  <span class="tok-err">✗ auditor-tests RECHAZÓ CP1</span>
-    - <span class="tok-err">[CRITICAL][test-mock]</span> qa/tests/api/cuotas.spec.js:
-      El test mockea la respuesta HTTP sin ejercitar GET /cuotas.
-    - <span class="tok-warn">[HIGH][caso-negativo]</span> Falta caso negativo HTTP 400 (n=4).
-
-  <span class="tok-ok">✓ revisor-seguridad APROBÓ CP1</span> (sin secretos ni XSS/PII)
-
-<span class="tok-warn">→ Checkpoint bloqueado (sin commit). Detalle en .hilvanor/PROGRESS.md</span>`,
-
-  evidencia: `<span class="tok-dim">$ hv aprobar checkpoint CP1 &amp;&amp; hv pr</span>
-  <span class="tok-ok">✓ back: commiteado 8f3a1c2 en hilvanor/9c41a0e2</span>
-  <span class="tok-ok">✓ qa:   commiteado 4d19b7a en hilvanor/9c41a0e2</span>
-
-## Evidencia de pruebas (Esperado vs Observado)
-| CA  | Criticidad | Esperado                     | Observado            | Estado     |
-| CA1 | critico/si | 1, 3 o 6 cuotas suma = total | T1/back: PASS        | <span class="tok-ok">Verificado</span> |
-| CA2 | critico/si | Rechaza 4 cuotas (HTTP 400)  | T3/qa:   PASS        | <span class="tok-ok">Verificado</span> |
-
-## Plan de rollback
-- CP1 / back: <span class="tok-warn">git revert 8f3a1c29e1b04a7d...</span>
-- CP1 / qa:   <span class="tok-warn">git revert 4d19b7a8c2e51f30...</span>`
-};
-
-const outputEl = document.getElementById('terminal-output');
-const tabs = document.querySelectorAll('.t-tab');
-let demoTimers = [];
-
-function clearDemoTimers() {
-  demoTimers.forEach((id) => clearTimeout(id));
-  demoTimers = [];
+// Pestañas del ciclo
+const steps = [...document.querySelectorAll('.step')];
+const panels = [...document.querySelectorAll('.panel')];
+if (steps.length) {
+  const go = (i) => {
+    steps.forEach((s, k) => s.setAttribute('aria-selected', String(k === i)));
+    panels.forEach((p, k) => p.classList.toggle('on', k === i));
+  };
+  let cur = 0;
+  const auto = setInterval(() => { cur = (cur + 1) % steps.length; go(cur); }, 5200);
+  steps.forEach((s, i) => s.addEventListener('click', () => { clearInterval(auto); go(i); }));
 }
 
-function getLiveDemoSteps() {
-  const isEn = window.__hvLang === 'en';
-  if (isEn) {
-    return [
-      `<span class="tok-dim">$ hv_pr_check --base origin/main</span>\nInspecting <span class="tok-ok">feat/checkout-installments</span> (14 files · auto-filtered <code>package-lock.json</code>)...`,
-      `\n\n<span class="tok-err">✗ [DETERMINISTIC SECRET GUARD]</span> src/payments.ts:18\n  Hardcoded Stripe credential detected (<code>sk_live_***</code>) — non-overridable block.`,
-      `\n\nDispatching 3 read-only auditors in parallel ($0 extra AI API key):\n  <span class="tok-err">✗ auditor-tests</span>       [CRITICAL] tests/payments.spec.ts mocks charge()\n  <span class="tok-ok">✓ revisor-checkpoint</span>  Diff aligned with contract &amp; schema\n  <span class="tok-err">✗ revisor-seguridad</span>   [CRITICAL] Exposed live key in git diff`,
-      `\n\n<span class="tok-err">→ PR BLOCKED</span> · SARIF 2.1.0 uploaded to GitHub Code Scanning.\n<span class="tok-ok">0 secrets leaked to main · 0 false greens merged.</span>`,
-    ];
-  }
-  return [
-    `<span class="tok-dim">$ hv_pr_check --base origin/main</span>\nAnalizando <span class="tok-ok">feat/checkout-installments</span> (14 archivos · <code>package-lock.json</code> auto-filtrado)...`,
-    `\n\n<span class="tok-err">✗ [GUARDIA DETERMINÍSTICA DE SECRETOS]</span> src/payments.ts:18\n  Credencial Stripe hardcodeada detectada (<code>sk_live_***</code>) — bloqueo no anulable.`,
-    `\n\nEjecutando 3 auditores en paralelo (modo solo lectura · $0 API key extra):\n  <span class="tok-err">✗ auditor-tests</span>       [CRITICAL] tests/payments.spec.ts solo mockea charge()\n  <span class="tok-ok">✓ revisor-checkpoint</span>  Diff alineado con contrato y esquema\n  <span class="tok-err">✗ revisor-seguridad</span>   [CRITICAL] Clave live expuesta en el diff`,
-    `\n\n<span class="tok-err">→ PR BLOQUEADO</span> · SARIF 2.1.0 listo para GitHub Code Scanning.\n<span class="tok-ok">0 secretos filtrados a main · 0 falsos verdes mergeados.</span>`,
-  ];
-}
-
-function runLiveDemo() {
-  clearDemoTimers();
-  tabs.forEach((t) => {
-    const active = t.dataset.tab === 'live';
-    t.classList.toggle('active', active);
-    t.setAttribute('aria-selected', String(active));
-  });
-  const steps = getLiveDemoSteps();
-  outputEl.innerHTML = steps[0];
-  const delays = [700, 1550, 2550];
-  delays.forEach((ms, idx) => {
-    demoTimers.push(setTimeout(() => {
-      outputEl.innerHTML += steps[idx + 1];
-    }, ms));
+// Terminal animada del hero
+const term = document.getElementById('term');
+const TERM_LINES = [
+  '<span class="m">$</span> <span class="p">hv</span> conectado vía MCP · 15 tools · lane <span class="i">full</span>',
+  '<span class="i">→</span> hv_analizar     <span class="ok">✔</span> 12 req · 2 [PENDIENTE]',
+  '<span class="i">→</span> hv_planificar   <span class="ok">✔</span> PLAN.md · 4 checkpoints',
+  '<span class="i">→</span> hv_materializar <span class="ok">✔</span> CP1 · 48 pruebas',
+  '<span class="i">→</span> hv_entrega_pr   <span class="w">…</span> lanzando 3 auditores<span class="cursor"></span>',
+];
+if (term) {
+  TERM_LINES.forEach((l, i) => {
+    const d = document.createElement('div');
+    d.className = 'ln';
+    d.style.animationDelay = `${0.2 + i * 0.45}s`;
+    d.innerHTML = l;
+    term.appendChild(d);
   });
 }
 
-function selectTab(key) {
-  clearDemoTimers();
-  if (key === 'live') {
-    runLiveDemo();
-    return;
-  }
-  outputEl.innerHTML = SAMPLES[key] || '';
-  tabs.forEach((t) => {
-    const active = t.dataset.tab === key;
-    t.classList.toggle('active', active);
-    t.setAttribute('aria-selected', String(active));
+// Menú móvil responsive
+(function initMobileNav() {
+  const burger = document.getElementById('burger');
+  const mnav = document.getElementById('mnav');
+  if (!burger || !mnav) return;
+
+  const closeMenu = () => {
+    mnav.classList.remove('open');
+    burger.textContent = '☰';
+    burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'Abrir menú');
+  };
+
+  burger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const o = mnav.classList.toggle('open');
+    burger.setAttribute('aria-expanded', String(o));
+    burger.setAttribute('aria-label', o ? 'Cerrar menú' : 'Abrir menú');
+    burger.textContent = o ? '✕' : '☰';
   });
-}
+  mnav.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
+  document.addEventListener('click', (e) => {
+    if (mnav.classList.contains('open') && !mnav.contains(e.target) && e.target !== burger) closeMenu();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && mnav.classList.contains('open')) { closeMenu(); burger.focus(); }
+  });
+})();
 
-tabs.forEach((btn) => btn.addEventListener('click', () => selectTab(btn.dataset.tab)));
-document.getElementById('btn-run-demo')?.addEventListener('click', runLiveDemo);
-selectTab('analisis');
-
+// Botones copiar código
 document.querySelectorAll('.copy-btn').forEach((btn) => {
   btn.addEventListener('click', async () => {
     const target = document.querySelector(btn.dataset.copy);
@@ -113,7 +91,7 @@ document.querySelectorAll('.copy-btn').forEach((btn) => {
     try {
       await navigator.clipboard.writeText(target.textContent.trim());
       const prev = btn.textContent;
-      btn.textContent = 'Copiado ✓';
+      btn.textContent = window.__hvLang === 'en' ? 'Copied ✓' : 'Copiado ✓';
       setTimeout(() => { btn.textContent = prev; }, 1600);
     } catch {
       btn.textContent = 'Error';
@@ -161,8 +139,7 @@ function limpiarQueryBilling() {
   }
 })();
 
-
-// --- Autoservicio Trial & Checkout (conectado al Worker MCP) ---
+// --- Autoservicio Trial, Checkout Stripe & Recuperación de Licencia ---
 const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
 
 (function initSelfService() {
@@ -185,18 +162,18 @@ const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
   if (!modal || !form) return;
 
   const PLAN_META = {
-    trial: { title: 'Empezá tu Trial Gratis (3 días)', sub: 'Generá tu QV_LICENSE_KEY al instante sin tarjeta (10 req/día · 25 totales).', btn: 'Generar Trial ahora →', isPaid: false, isRecover: false },
-    solo: { title: 'Suscripción Plan Solo (USD 10 / mes)', sub: '35 ejecuciones/día · 500/mes (sin API key en el IDE o BYOK en CI/CD).', btn: 'Continuar al pago seguro →', isPaid: true, isRecover: false },
-    team: { title: 'Suscripción Plan Team (USD 39 / mes)', sub: '120 ejecuciones/día · 2.000/mes · usuarios y repos ilimitados.', btn: 'Continuar al pago seguro →', isPaid: true, isRecover: false },
-    agency: { title: 'Suscripción Plan Agency (USD 129 / mes)', sub: '350 ejecuciones/día · 6.000/mes · multi-cliente sin límite de asientos.', btn: 'Continuar al pago seguro →', isPaid: true, isRecover: false },
+    trial: { title: 'Empezá tu Trial Gratis (3 días)', sub: 'Generá tu QV_LICENSE_KEY al instante sin tarjeta (20 req/día · 40 totales).', btn: 'Generar Trial ahora →', isPaid: false, isRecover: false },
+    solo: { title: 'Suscripción Plan Solo (USD 10 / mes)', sub: '50 ejecuciones/día · 750/mes (sin API key en el IDE o BYOK en CI/CD).', btn: 'Continuar al pago seguro →', isPaid: true, isRecover: false },
+    team: { title: 'Suscripción Plan Team (USD 39 / mes)', sub: '300 ejecuciones/día · 5.000/mes · usuarios y repos ilimitados.', btn: 'Continuar al pago seguro →', isPaid: true, isRecover: false },
+    agency: { title: 'Suscripción Plan Agency (USD 129 / mes)', sub: '1.000 ejecuciones/día · 18.000/mes · multi-cliente sin límite de asientos.', btn: 'Continuar al pago seguro →', isPaid: true, isRecover: false },
     recover: { title: 'Recuperar tu QV_LICENSE_KEY', sub: 'Ingresá el email con el que te registraste (plan pago o trial) y te reenviamos tu licencia.', btn: 'Enviar mi licencia por email →', isPaid: false, isRecover: true },
   };
 
   const PLAN_META_EN = {
-    trial: { title: 'Start Your Free Trial (3 days)', sub: 'Get your QV_LICENSE_KEY instantly with no credit card (10 req/day · 25 total).', btn: 'Generate Free Trial →', isPaid: false, isRecover: false },
-    solo: { title: 'Solo Plan Subscription (USD 10 / mo)', sub: '35 executions/day · 500/mo (IDE-native $0 API or optional BYOK).', btn: 'Continue to secure checkout →', isPaid: true, isRecover: false },
-    team: { title: 'Team Plan Subscription (USD 39 / mo)', sub: '120 executions/day · 2,000/mo · unlimited users & repositories.', btn: 'Continue to secure checkout →', isPaid: true, isRecover: false },
-    agency: { title: 'Agency Plan Subscription (USD 129 / mo)', sub: '350 executions/day · 6,000/mo · unlimited clients & seats.', btn: 'Continue to secure checkout →', isPaid: true, isRecover: false },
+    trial: { title: 'Start Your Free Trial (3 days)', sub: 'Get your QV_LICENSE_KEY instantly with no credit card (20 req/day · 40 total).', btn: 'Generate Free Trial →', isPaid: false, isRecover: false },
+    solo: { title: 'Solo Plan Subscription (USD 10 / mo)', sub: '50 executions/day · 750/mo (IDE-native $0 API or optional BYOK).', btn: 'Continue to secure checkout →', isPaid: true, isRecover: false },
+    team: { title: 'Team Plan Subscription (USD 39 / mo)', sub: '300 executions/day · 5,000/mo · unlimited users & repositories.', btn: 'Continue to secure checkout →', isPaid: true, isRecover: false },
+    agency: { title: 'Agency Plan Subscription (USD 129 / mo)', sub: '1,000 executions/day · 18,000/mo · unlimited clients & seats.', btn: 'Continue to secure checkout →', isPaid: true, isRecover: false },
     recover: { title: 'Recover Your QV_LICENSE_KEY', sub: 'Enter the email you registered with (paid or trial) and we will resend your key.', btn: 'Email my license key →', isPaid: false, isRecover: true },
   };
 
@@ -244,7 +221,10 @@ const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
   function closeModal() { modal.hidden = true; }
 
   document.querySelectorAll('.js-plan-trigger').forEach((btn) => {
-    btn.addEventListener('click', () => openModal(btn.dataset.plan || 'trial'));
+    btn.addEventListener('click', (e) => {
+      if (btn.tagName === 'A') e.preventDefault();
+      openModal(btn.dataset.plan || 'trial');
+    });
   });
   modal.querySelectorAll('[data-close-modal]').forEach((el) => el.addEventListener('click', closeModal));
   window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
@@ -259,7 +239,7 @@ const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
     const existingKey = document.getElementById('ss-existing-key').value.trim();
     const prevBtn = submitBtn.textContent;
     submitBtn.disabled = true;
-    submitBtn.textContent = 'Procesando...';
+    submitBtn.textContent = window.__hvLang === 'en' ? 'Processing...' : 'Procesando...';
 
     try {
       const endpoint = plan === 'trial' ? '/public/trial' : plan === 'recover' ? '/public/recover' : '/public/checkout';
@@ -284,7 +264,7 @@ const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
         const mcpUrl = data.mcpUrl || `${MCP_API_BASE}/mcp`;
         keyOut.textContent = data.licenseKey;
         actualizarLinksInstalacion(data.licenseKey, mcpUrl, lang);
-        const snippet = JSON.stringify({
+        snippetOut.textContent = JSON.stringify({
           servers: {
             hilvanor: {
               type: 'http',
@@ -296,7 +276,6 @@ const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
             },
           },
         }, null, 2);
-        snippetOut.textContent = snippet;
         form.hidden = true;
         resultBox.hidden = false;
       } else if (data.checkoutUrl) {
@@ -325,7 +304,7 @@ const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
     try {
       await navigator.clipboard.writeText(txt);
       const prev = btn.textContent;
-      btn.textContent = 'Copiado ✓';
+      btn.textContent = window.__hvLang === 'en' ? 'Copied ✓' : 'Copiado ✓';
       setTimeout(() => { btn.textContent = prev; }, 1600);
     } catch { /* ignore */ }
   };
@@ -334,13 +313,13 @@ const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
 
   function lanzarConfeti() {
     const canvas = document.createElement('canvas');
-    canvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:99;';
+    canvas.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:120;';
     document.body.appendChild(canvas);
     const ctx = canvas.getContext('2d');
     if (!ctx) { canvas.remove(); return; }
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
-    const colores = ['#f59e0b', '#10b981', '#fbbf24', '#f3f1ec', '#34d399'];
+    const colores = ['#f59e0b', '#5dff9b', '#fbbf24', '#f6f0e6', '#6fd3ff'];
     const particulas = Array.from({ length: 110 }, () => ({
       x: Math.random() * canvas.width,
       y: -20 - Math.random() * canvas.height * 0.4,
@@ -355,8 +334,7 @@ const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
     function frame(t) {
       const elapsed = t - inicio;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const alpha = Math.max(0, 1 - elapsed / 3200);
-      ctx.globalAlpha = alpha;
+      ctx.globalAlpha = Math.max(0, 1 - elapsed / 3200);
       for (const p of particulas) {
         p.x += p.vx;
         p.y += p.vy;
@@ -414,19 +392,15 @@ const MCP_API_BASE = 'https://mcp.qualityvanguard.dev';
     resultBox.hidden = false;
     modal.hidden = false;
   };
+})();
 
-  // Menú mobile responsive (hamburger drawer)
-  const navToggle = document.getElementById('nav-toggle');
-  const primaryNav = document.getElementById('primary-nav');
-  if (navToggle && primaryNav) {
-    const setMenuOpen = (open) => {
-      primaryNav.classList.toggle('is-open', open);
-      navToggle.classList.toggle('is-open', open);
-      navToggle.setAttribute('aria-expanded', String(open));
-      navToggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
-    };
-    navToggle.addEventListener('click', () => setMenuOpen(!primaryNav.classList.contains('is-open')));
-    primaryNav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenuOpen(false)));
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenuOpen(false); });
-  }
+// Beacon anónimo de visitas
+(function trackVisit() {
+  const h = location.hostname;
+  if (location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1') return;
+  const payload = JSON.stringify({ site: 'hilvanor', path: location.pathname });
+  try {
+    if (navigator.sendBeacon) navigator.sendBeacon('https://mcp.qualityvanguard.dev/public/visit', payload);
+    else fetch('https://mcp.qualityvanguard.dev/public/visit', { method: 'POST', body: payload, keepalive: true }).catch(() => {});
+  } catch {}
 })();

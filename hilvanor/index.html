@@ -1,674 +1,351 @@
-<!doctype html>
-<html lang="es">
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hilvanor — Orquestador End-to-End de Ingeniería con IA (Análisis, Arquitectura, Jira, Dev, QA y Deploy) | Quality Vanguard</title>
+  <title>Hilvanor — Orquestador End-to-End de Ingeniería con IA | Quality Vanguard</title>
+  <meta name="description" content="Orquestador End-to-End de ingeniería con IA (Remote MCP + CLI): análisis de negocio, arquitectura, Jira/Linear, desarrollo back/front, QA automatizado, deploy y auditoría PR solo lectura con checkpoints humanos.">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hilvanor.qualityvanguard.dev/">
+  <meta property="og:title" content="Hilvanor — Ingeniería con IA gobernada por checkpoints">
+  <meta property="og:description" content="15 tools MCP, 16 agentes y 3 auditores solo lectura por PR + SARIF 2.1.0 en VS Code, Cursor, Claude y Antigravity.">
+  <link rel="canonical" href="https://hilvanor.qualityvanguard.dev/">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="shortcut icon" href="./favicon.svg">
-  <meta name="description" content="Orquestador End-to-End de ingeniería con IA (Remote MCP + CLI): análisis de negocio, arquitectura, Jira/Linear, desarrollo back/front, QA automatizado, deploy y auditoría PR solo lectura con checkpoints humanos.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=5">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=6">
 </head>
 <body>
-  <div class="bg-grid" aria-hidden="true"></div>
-  <div class="bg-glow" aria-hidden="true"></div>
+<div class="atmos" aria-hidden="true"></div>
 
-  <div id="billing-banner" class="billing-banner" role="status" aria-live="polite" hidden>
-    <div class="container billing-banner-inner">
-      <p id="billing-banner-text"></p>
-      <button type="button" id="billing-banner-close" class="billing-banner-close" aria-label="Cerrar aviso">×</button>
-    </div>
+<div id="billing-banner" class="billing-banner" role="status" aria-live="polite" hidden>
+  <div class="wrap billing-banner-inner">
+    <p id="billing-banner-text"></p>
+    <button type="button" id="billing-banner-close" class="billing-banner-close" aria-label="Cerrar aviso">×</button>
   </div>
+</div>
 
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="../" title="Volver a Quality Vanguard">
-        <span class="brand-mark">HV</span>
-        <span class="brand-text">Hilvanor</span>
-        <span class="brand-sub">← Quality Vanguard</span>
-      </a>
-      <div class="topbar-mobile-actions">
-        <button type="button" id="lang-toggle" class="lang-toggle" aria-label="Switch language">EN</button>
-        <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="primary-nav">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-      <nav class="nav" id="primary-nav" aria-label="Navegación principal">
-        <a href="#problema">Por qué importa</a>
-        <a href="#flujo">Flujo</a>
-        <a href="#matriz">Matriz QA</a>
-        <a href="#auditores">Auditores</a>
-        <a href="#impacto">Impacto</a>
-        <a href="#planes">Planes</a>
-        <a href="#planes" class="js-plan-trigger" data-plan="recover" onclick="event.preventDefault()">Recuperar key</a>
-        <a href="../" class="nav-mobile-only">← Quality Vanguard</a>
-        <a href="#uso" class="nav-cta">Cómo se usa</a>
-      </nav>
-    </div>
-  </header>
+<nav aria-label="Principal">
+  <a class="logo" href="#top">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="hvg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#d97706"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#hvg)"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#0b0e11" font-family="JetBrains Mono,monospace" font-weight="800" font-size="30" letter-spacing="-1">HV</text></svg>
+    Hilvanor
+  </a>
+  <ul>
+    <li><a href="#flujo" data-i18n="navFlow">Flujo</a></li>
+    <li><a href="#matriz" data-i18n="navMatrix">Matriz QA</a></li>
+    <li><a href="#auditores" data-i18n="navAuditors">Auditores</a></li>
+    <li><a href="#uso" data-i18n="navUsage">Cómo se usa</a></li>
+    <li><a href="#planes" data-i18n="navPlans">Planes</a></li>
+    <li><a href="#planes" class="js-plan-trigger" data-plan="recover" data-i18n="navRecover">Recuperar key</a></li>
+  </ul>
+  <a class="xlink" href="https://qualityvanguard.dev/">← Quality Vanguard</a>
+  <button type="button" class="lang-btn" id="lang-toggle" aria-label="Switch language">EN</button>
+  <button type="button" class="theme" id="theme" aria-label="Cambiar tema">◐</button>
+  <button type="button" class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav">☰</button>
+</nav>
+<div class="mnav" id="mnav">
+  <a href="#flujo" data-i18n="navFlowM">Flujo</a>
+  <a href="#matriz" data-i18n="navMatrixM">Matriz QA</a>
+  <a href="#auditores" data-i18n="navAuditorsM">Auditores</a>
+  <a href="#uso" data-i18n="navUsageM">Cómo se usa</a>
+  <a href="#planes" data-i18n="navPlansM">Planes</a>
+  <a href="#planes" class="js-plan-trigger" data-plan="recover" data-i18n="navRecoverM">Recuperar licencia</a>
+  <a class="x" href="https://qualityvanguard.dev/">← Quality Vanguard</a>
+</div>
 
-  <main id="inicio">
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy reveal">
-          <div class="eyebrow">
-            <span class="dot"></span>
-            End-to-End AI SDLC · Análisis · Arquitectura · Jira · Dev · QA · Deploy
-          </div>
-          <h1>
-            <em>"Tests are green"</em> es una afirmación.<br>
-            Hilvanor gobierna <span>todo tu SDLC.</span>
-          </h1>
-          <p class="lead">
-            Orquesta de punta a punta con <strong>checkpoints humanos</strong>: análisis de negocio sin supuestos, arquitectura, tasks en <strong>Jira/Linear/GitHub/Azure</strong>, desarrollo <strong>backend y frontend</strong>, QA automatizado y estrategia de <strong>deploy</strong>. Antes de cada commit, 3 auditores en <strong>modo solo lectura</strong> verifican el diff real para frenar alucinaciones, mocks falsos y riesgos de seguridad.
-          </p>
-          <div class="hero-actions">
-            <a href="#uso" class="btn btn-primary">Ver flujo en consola</a>
-            <a href="#matriz" class="btn btn-ghost">Explorar matriz de criticidad</a>
-          </div>
-          <div class="hero-meta">
-            <div><strong>0</strong><span>commits sin aprobación humana</span></div>
-            <div><strong>5</strong><span>auditores en modo solo lectura</span></div>
-            <div><strong>100%</strong><span>agnóstico de proveedor (Claude, Gemini, OpenAI, CLI)</span></div>
-          </div>
+<header class="hero wrap" id="top">
+  <span class="eyebrow"><b>MCP</b> <span data-i18n="heroEyebrow">End-to-end AI SDLC · 15 tools · 16 agentes</span></span>
+  <h1 data-i18n-html="heroTitle"><em>“Tests are green”</em> es una afirmación.</h1>
+  <p class="lead hero-sub" data-i18n-html="heroSub">Hilvanor gobierna <strong style="color:var(--primary)">todo tu SDLC</strong>.</p>
+  <p class="lead" data-i18n-html="heroLead">Orquesta de punta a punta con <strong>checkpoints humanos</strong>: análisis sin supuestos, arquitectura, tasks en Jira/Linear/GitHub/Azure, desarrollo back y front, QA y deploy. Antes de cada commit, <strong>3 auditores en solo lectura</strong> verifican el diff real.</p>
+  <div class="cta">
+    <button type="button" class="btn btn-primary js-plan-trigger" data-plan="trial"><span data-i18n="heroCta1">Probar gratis 3 días</span> <span class="arr">→</span></button>
+    <a class="btn btn-ghost" href="#flujo" data-i18n="heroCta2">Ver el flujo</a>
+  </div>
+  <p class="fine" data-i18n="heroFine">Sin tarjeta · Funciona en VS Code, Cursor, Claude y Antigravity</p>
+
+  <div class="stage reveal">
+    <div class="window" role="img" aria-label="Demostración animada de una auditoría de checkpoint con Hilvanor">
+      <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="title">hv · checkpoint CP1 · audit gate</span><span class="live">READ-ONLY</span></div>
+      <div class="demo">
+        <div class="term" id="term"></div>
+        <div class="audit">
+          <h4 data-i18n="audTitle">Auditores · solo lectura</h4>
+          <div class="aud" style="animation-delay:1.2s"><div class="ic">🧪</div><div><b>auditor-tests</b><small data-i18n="aud1Sub">sin mocks tautológicos ni sleeps</small></div><span class="v ok" data-i18n="audOk1">APROBADO</span></div>
+          <div class="aud" style="animation-delay:1.8s"><div class="ic">📜</div><div><b>revisor-checkpoint</b><small data-i18n="aud2Sub">diff vs. PLAN.md y repo real</small></div><span class="v w" data-i18n="audWarn">1 ADVERTENCIA</span></div>
+          <div class="aud" style="animation-delay:2.4s"><div class="ic">🛡️</div><div><b>revisor-seguridad</b><small data-i18n="aud3Sub">secretos, inyección, PII</small></div><span class="v ok" data-i18n="audOk2">APROBADO</span></div>
+          <div class="sarif" style="opacity:0;animation:ln .6s 3s var(--ease) forwards"><span>export <b>SARIF 2.1.0</b> → GitHub Code Scanning</span><b>↗</b></div>
         </div>
-
-        <div class="terminal-card reveal" style="--delay: 120ms">
-          <div class="terminal-bar">
-            <span class="t-dot red"></span>
-            <span class="t-dot amber"></span>
-            <span class="t-dot green"></span>
-            <span class="t-title">hv · checkpoint CP1 · audit gate</span>
-            <span class="t-badge">READ-ONLY</span>
-          </div>
-          <div class="terminal-tabs" role="tablist" aria-label="Ejemplos de salida real">
-            <button class="t-tab active" data-tab="analisis" role="tab" aria-selected="true">1. Análisis</button>
-            <button class="t-tab" data-tab="reviewer" role="tab" aria-selected="false">2. Gate Reviewer</button>
-            <button class="t-tab" data-tab="evidencia" role="tab" aria-selected="false">3. Evidencia &amp; Revert</button>
-            <button class="t-tab" data-tab="live" id="btn-live-demo" role="tab" aria-selected="false">▶ Demo PR Check (5s)</button>
-          </div>
-          <pre class="terminal-body" id="terminal-output"></pre>
-          <div class="terminal-foot" style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;padding:0.65rem 1rem;border-top:1px solid rgba(148,163,184,0.16);background:rgba(9,13,22,0.55);font-size:0.82rem;flex-wrap:wrap;">
-            <button type="button" id="btn-run-demo" style="background:none;border:none;color:var(--amber,#f59e0b);font-weight:700;cursor:pointer;padding:0;">▶ Simular auditoría real en 5s</button>
-            <button type="button" class="js-plan-trigger" data-plan="trial" id="btn-demo-trial" style="background:none;border:none;color:#34d399;font-weight:600;cursor:pointer;padding:0;">Probalo en tu repo (Trial $0) →</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="problema" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="kicker">01 · El problema real</span>
-          <h2>La IA no compromete producción por escribir lento.<br>Lo hace por escribir rápido sin controles de ingeniería.</h2>
-        </div>
-        <div class="cards-4">
-          <article class="card">
-            <span class="card-num">01</span>
-            <h3>Supuestos ocultos</h3>
-            <p>Ante un ticket ambiguo, un asistente convencional completa los huecos inventando reglas de negocio o decidiendo exclusiones de alcance por su cuenta.</p>
-          </article>
-          <article class="card">
-            <span class="card-num">02</span>
-            <h3>Alucinaciones en el diff</h3>
-            <p>Endpoints inexistentes, campos JSON desalineados entre Back y Front, columnas SQL inventadas o variables de entorno sin respaldo en el repositorio.</p>
-          </article>
-          <article class="card">
-            <span class="card-num">03</span>
-            <h3>Cobertura aparente</h3>
-            <p>Suites en verde que solo validan mocks sin ejercitar la lógica real, tests E2E frágiles con sleeps fijos o automatización innecesaria en flujos triviales.</p>
-          </article>
-          <article class="card">
-            <span class="card-num">04</span>
-            <h3>Cero trazabilidad</h3>
-            <p>Clientes y stakeholders sin visibilidad real entre lo que se pidió, qué se probó (Esperado vs Observado) y cómo revertir un cambio con seguridad.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="flujo" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <span class="kicker">02 · Arquitectura del flujo</span>
-          <h2>De un requerimiento ambiguo a un PR con evidencia auditable</h2>
-          <p class="section-sub">Soporta 4 lanes de ejecución (<code>full</code>, <code>quick</code>, <code>hotfix</code> y <code>bug</code>) adaptando el rigor al riesgo de cada cambio.</p>
-        </div>
-
-        <ol class="pipeline">
-          <li class="pipe-step">
-            <div class="pipe-tag">Triage · Opcional / Lane bug</div>
-            <h3>Diagnóstico solo lectura</h3>
-            <p>Clasifica un fallo en <code>bug_producto</code>, <code>test_fragil</code>, <code>ambiente_datos</code> o <code>regresion_contrato</code> y define el test de regresión antes de tocar código.</p>
-          </li>
-          <li class="pipe-step">
-            <div class="pipe-tag gate">Gate Humano 1 · Negocio / Cliente</div>
-            <h3>Análisis sin supuestos</h3>
-            <p>Marca cada dato faltante como <code>[PENDIENTE: P#]</code>, separa preguntas para <strong>Cliente/Negocio</strong> vs. <strong>Equipo Técnico</strong>, prioriza <code>BLOQUEANTE</code> y exige caso por defecto en condicionales.</p>
-          </li>
-          <li class="pipe-step">
-            <div class="pipe-tag gate">Gate Humano 2 · Arquitectura &amp; QA</div>
-            <h3>Plan por Checkpoints + Matriz QA</h3>
-            <p>Genera <code>PLAN.md</code> y <code>PROGRESS.md</code> (ignorados en git) con contratos explícitos API/JSON y la matriz de criticidad que define qué llevar a <code>unit</code>, <code>api-test</code>, <code>e2e</code> o <code>manual</code>.</p>
-          </li>
-          <li class="pipe-step">
-            <div class="pipe-tag">Ejecución controlada</div>
-            <h3>Materializar por Checkpoint</h3>
-            <p>Implementa un checkpoint a la vez, ejecuta las verificaciones reales de cada repo y registra cada intento, fallo, fix y salida cruda en <code>PROGRESS.md</code> y <code>EVIDENCIA.md</code>.</p>
-          </li>
-          <li class="pipe-step">
-            <div class="pipe-tag audit">Quality Gate · Modo Solo Lectura</div>
-            <h3>3 Auditores antes del commit</h3>
-            <p><code>auditor-tests</code>, <code>revisor-checkpoint</code> y <code>revisor-seguridad</code> auditan el diff real. Cualquier hallazgo <code>critical</code> o <code>high</code> bloquea el checkpoint automáticamente.</p>
-          </li>
-          <li class="pipe-step">
-            <div class="pipe-tag gate">Gate Humano 3 · Commit &amp; Entrega</div>
-            <h3>Aprobación, Rollback y PR</h3>
-            <p>El humano aprueba el checkpoint, se commitea en <em>Conventional Commits</em> limpio, se guarda el SHA completo para <code>git revert</code> y se genera <code>PR.md</code> + <code>reporte.md</code>.</p>
-          </li>
-        </ol>
-
-        <div id="fullstack-sdlc" style="margin-top:2.5rem;">
-          <div class="section-head" style="margin-bottom:1.25rem;">
-            <span class="kicker">Cobertura Full-Stack del SDLC</span>
-            <h3 style="font-size:1.45rem;margin:0.35rem 0 0;">Mucho más que QA: arquitectura, desarrollo Back/Front, BD, Docker y Deploy</h3>
-          </div>
-          <div class="cards-4">
-            <article class="card">
-              <span class="card-num">BACK</span>
-              <h3>Backend &amp; APIs</h3>
-              <p>Propone arquitectura por capas y patrones DRY (<code>hv_proponer_arquitectura</code>), desarrolla endpoints tipados y verifica contratos HTTP/JSON reales entre servicios.</p>
-            </article>
-            <article class="card">
-              <span class="card-num">FRONT</span>
-              <h3>Frontend &amp; Contratos UI</h3>
-              <p>Alinea pantallas y estados con los contratos del backend, evita lógica de negocio duplicada en vistas y coordina pruebas cruzadas <code>back</code> + <code>front</code> con healthcheck.</p>
-            </article>
-            <article class="card">
-              <span class="card-num">DB</span>
-              <h3>Base de Datos &amp; Esquemas</h3>
-              <p>Define motor, modelado y migraciones (PostgreSQL, MySQL, SQLite, Prisma/ORM) y bloquea columnas SQL o variables de entorno inventadas sin respaldo en el repo.</p>
-            </article>
-            <article class="card">
-              <span class="card-num">OPS</span>
-              <h3>Docker, Jira &amp; Deploy</h3>
-              <p>Publica tasks en <strong>Jira, Linear, GitHub o Azure DevOps</strong>, audita <code>Dockerfile</code>/skills y planifica CI/CD, variables de entorno, smoke checks y rollback código/datos con gate humano (<code>hv_proponer_deploy</code>).</p>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="matriz" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="kicker">03 · Criterio Senior de QA</span>
-          <h2>No todo es automatizable. Lo crítico es innegociable.</h2>
-          <p class="section-sub">Hilvanor clasifica cada criterio de aceptación en dos ejes objetivos antes de decidir qué suite automatizada construir.</p>
-        </div>
-
-        <div class="matrix-layout">
-          <div class="matrix-signals">
-            <h3>4 señales objetivas de flujo CRÍTICO</h3>
-            <ul>
-              <li><strong>Impacto económico / transaccional:</strong> pagos, cuotas, precios, descuentos, facturación o saldos.</li>
-              <li><strong>Seguridad, acceso y cumplimiento:</strong> autenticación, roles/permisos, datos personales (PII) o reglas regulatorias.</li>
-              <li><strong>Integridad de datos y contratos:</strong> cambios de estado irreversibles o APIs compartidas entre servicios.</li>
-              <li><strong>Core Journey:</strong> el flujo principal sin el cual el usuario o cliente no puede operar el producto.</li>
-            </ul>
-            <div class="callout">
-              <strong>Control cruzado:</strong> el revisor de plan (<em>solo lectura</em>) rechaza tanto bajar falsamente un flujo crítico para evitar tests, como crear E2E UI frágiles sobre cambios cosméticos o barreras externas (CAPTCHA, SMS real, biometría).
-            </div>
-          </div>
-
-          <div class="matrix-table-wrap">
-            <table class="matrix-table">
-              <thead>
-                <tr>
-                  <th>Criticidad</th>
-                  <th>Automatizable</th>
-                  <th>Suite exigida por Hilvanor</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><span class="pill pill-crit">Crítico</span></td>
-                  <td><span class="pill pill-yes">Sí</span></td>
-                  <td><strong>Obligatorio:</strong> <code>unit</code> + <code>api-test</code> (contrato y casos negativos) + <code>e2e</code> (happy path en UI)</td>
-                </tr>
-                <tr>
-                  <td><span class="pill pill-crit">Crítico</span></td>
-                  <td><span class="pill pill-part">Parcial</span></td>
-                  <td><code>unit</code> + <code>api-test</code> en frontera propia + caso <code>manual</code> obligatorio documentado</td>
-                </tr>
-                <tr>
-                  <td><span class="pill pill-crit">Crítico</span></td>
-                  <td><span class="pill pill-no">No</span></td>
-                  <td><strong>Sin E2E frágil.</strong> Verificación <code>manual</code> obligatoria con evidencia explícita</td>
-                </tr>
-                <tr>
-                  <td><span class="pill pill-med">Medio</span></td>
-                  <td><span class="pill pill-yes">Sí</span></td>
-                  <td><code>unit</code> + <code>api-test</code> (si hay contrato HTTP); sin E2E salvo interacción puramente visual</td>
-                </tr>
-                <tr>
-                  <td><span class="pill pill-low">Bajo</span></td>
-                  <td>Cualquiera</td>
-                  <td><code>unit</code> (si hay lógica) o <code>manual</code> sin suite nueva, con justificación explícita</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="auditores" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <span class="kicker">04 · Separación de poderes</span>
-          <h2>Auditores en modo solo lectura: no corrigen, no implementan, no commitean</h2>
-          <p class="section-sub">Configurados con modelo de máximo razonamiento (nivel Opus o equivalente por proveedor) para auditar sin sesgo de autor.</p>
-        </div>
-
-        <div class="reviewers-grid">
-          <article class="rev-card">
-            <div class="rev-head">
-              <code>Revisor de Análisis</code>
-              <span class="rev-stage">Etapa: Análisis</span>
-            </div>
-            <p>Bloquea criterios vagos sin <code>[PENDIENTE: P#]</code>, supuestos inventados, exclusiones unilaterales de alcance o condicionales sin caso por defecto.</p>
-          </article>
-          <article class="rev-card">
-            <div class="rev-head">
-              <code>Revisor de Plan</code>
-              <span class="rev-stage">Etapa: Plan</span>
-            </div>
-            <p>Valida la <code>matrizPruebas</code>, coherencia de contratos HTTP/JSON entre repos, pirámide de pruebas y archivos existentes en <code>git ls-files</code>.</p>
-          </article>
-          <article class="rev-card">
-            <div class="rev-head">
-              <code>Auditor de Tests</code>
-              <span class="rev-stage">Checkpoint · Gate</span>
-            </div>
-            <p>Detecta tests tautológicos que solo validan mocks, falta de casos negativos, <code>waitForTimeout</code>, selectores CSS frágiles o tests salteados (<code>.skip</code>).</p>
-          </article>
-          <article class="rev-card">
-            <div class="rev-head">
-              <code>Revisor de Checkpoint</code>
-              <span class="rev-stage">Checkpoint · Gate</span>
-            </div>
-            <p>Contrasta el <code>git diff</code> completo contra <code>PLAN.md</code> y el repo real para bloquear endpoints, JSON, columnas SQL, variables de entorno o métodos sin respaldo.</p>
-          </article>
-          <article class="rev-card">
-            <div class="rev-head">
-              <code>Revisor de Seguridad</code>
-              <span class="rev-stage">Checkpoint · Gate</span>
-            </div>
-            <p>Inspecciona secretos hardcodeados, inyección SQL/comandos, XSS, exposición de PII en logs o respuestas y cumplimiento de reglas de negocio.</p>
-          </article>
-          <article class="rev-card">
-            <div class="rev-head">
-              <code>Especialista de Triage</code>
-              <span class="rev-stage">Diagnóstico</span>
-            </div>
-            <p>Clasifica fallos en <code>bug_producto</code>, <code>test_fragil</code>, <code>ambiente_datos</code> o <code>regresion_contrato</code> antes de abrir un fix.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="impacto" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="kicker">05 · Impacto en el flujo de trabajo</span>
-          <h2>Qué cambia para equipos de producto, QA y software factories</h2>
-        </div>
-        <div class="impact-grid">
-          <div class="impact-item">
-            <h3>Menos retrabajo antes de escribir código</h3>
-            <p>Las ambigüedades salen a la luz en el Gate 1 (separadas entre Cliente/Negocio y Equipo Técnico), en lugar de explotar en staging o en una demo con el cliente.</p>
-          </div>
-          <div class="impact-item">
-            <h3>Suites automatizadas con ROI real</h3>
-            <p>En lugar de inflar el CI con tests lentos y frágiles, se invierte cobertura <code>api-test</code> y <code>e2e</code> exactamente donde el riesgo de negocio lo justifica.</p>
-          </div>
-          <div class="impact-item">
-            <h3>Verificación cruzada y CI con SARIF 2.1.0</h3>
-            <p>Levanta servicios <code>back</code> + <code>front</code> con healthcheck HTTP antes de ejecutar E2E y apaga todo limpiamente. En GitHub Actions, <code>hv pr-check</code> audita PRs en paralelo, comenta hallazgos y exporta <strong>SARIF 2.1.0</strong> a Code Scanning.</p>
-          </div>
-          <div class="impact-item">
-            <h3>Transparencia ejecutiva y control de costos</h3>
-            <p>Compatible con <strong>Jira, Linear, GitHub Issues y Azure DevOps</strong>. <code>hv pr --abrir</code>, <code>hv reporte</code> y <code>hv costos</code> entregan trazabilidad completa (<em>Criterio -&gt; Evidencia -&gt; Rollback</em>) y consumo real de tokens/USD por etapa y agente.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="uso" class="section section-alt">
-      <div class="container">
-        <div class="section-head">
-          <span class="kicker">06 · Cómo se usa</span>
-          <h2>Conectá Hilvanor en 60 segundos desde tu IDE o terminal con IA</h2>
-          <p class="section-sub">Con <strong>BYOK (Bring Your Own Key)</strong> usás tu propia API key de <strong>Gemini</strong> (Google AI Studio), <strong>Anthropic</strong> (Claude) u <strong>OpenAI</strong>. Tu key y tu código viajan cifrados en memoria y nunca se guardan.</p>
-        </div>
-
-        <div class="usage-grid">
-          <div class="code-panel">
-            <div class="code-head">
-              <span>1 · Con API Key (BYOK) en VS Code / Cursor (.vscode/mcp.json)</span>
-              <button class="copy-btn" data-copy="#cmd-vscode">Copiar</button>
-            </div>
-            <pre id="cmd-vscode"><code>{
-  "servers": {
-    "hilvanor": {
-      "type": "http",
-      "url": "https://mcp.qualityvanguard.dev/mcp",
-      "headers": {
-        "X-QV-License-Key": "&lt;TU_QV_LICENSE_KEY&gt;",
-        "X-LLM-Provider": "gemini",
-        "X-LLM-Key": "&lt;TU_API_KEY_GEMINI_CLAUDE_O_OPENAI&gt;",
-        "X-HV-Lang": "es"
-      }
-    }
-  }
-}</code></pre>
-          </div>
-
-          <div class="code-panel">
-            <div class="code-head">
-              <span>2 · Sin API Key (recomendado) en Antigravity (agy) / Claude Code</span>
-              <button class="copy-btn" data-copy="#cmd-terminal">Copiar</button>
-            </div>
-            <pre id="cmd-terminal"><code># A) Antigravity CLI (agy) -&gt; guardar en ~/.gemini/config/mcp_config.json
-{
-  "mcpServers": {
-    "hilvanor": {
-      "url": "https://mcp.qualityvanguard.dev/mcp",
-      "headers": {
-        "X-QV-License-Key": "&lt;TU_QV_LICENSE_KEY&gt;",
-        "X-HV-Lang": "es"
-      }
-    }
-  }
-}
-
-# B) Claude Code en terminal (1 solo comando, sin X-LLM-Key)
-claude mcp add --transport http hilvanor https://mcp.qualityvanguard.dev/mcp \
-  --header "X-QV-License-Key: &lt;TU_QV_LICENSE_KEY&gt;" \
-  --header "X-HV-Lang: es"</code></pre>
-          </div>
-        </div>
-
-        <div class="tools-ref">
-          <h3 class="tools-ref-title">3 · Catálogo de las 15 tools MCP: qué hace cada una y ejemplos reales</h3>
-          <p class="tools-ref-sub">Una vez conectado en VS Code, Cursor, Claude Code o <code>agy</code>, pedile a tu asistente cualquiera de estas tools en español o inglés (1 persona operando con el rigor de un squad completo):</p>
-          <div class="table-wrap">
-            <table class="tools-table">
-              <thead>
-                <tr>
-                  <th>Tool / Comando</th>
-                  <th>Qué hace</th>
-                  <th>Ejemplo claro de uso</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><code>hv_cuenta</code></td>
-                  <td>Consulta tu plan, consumo diario/mensual, cambia el idioma (<code>es</code>/<code>en</code>/<code>pt</code>...), genera link de upgrade (<code>upgradePlan</code>) o portal de facturación/baja (<strong>0 cuota, sin API key</strong>).</td>
-                  <td><em>"Usá <code>hv_cuenta</code> para ver mi consumo o pasar mi licencia al plan Team."</em></td>
-                </tr>
-                <tr>
-                  <td><code>hv_contexto</code></td>
-                  <td>Onboarding inicial: escanea tu repo automáticamente (dividiendo en 2–6 subagentes paralelos si supera 40 archivos) o ingiere un <code>.md</code> / URL pública, y entrega el contexto en documento, solo pantalla o formato a medida.</td>
-                  <td><em>"Ejecutá <code>hv_contexto</code>"</em> (te pregunta si escanear el repo y cómo querés el resultado).</td>
-                </tr>
-                <tr>
-                  <td><code>hv_conectar_repos</code></td>
-                  <td>Pide acceso (<code>read</code>, <code>write-local</code> o <code>write+pr</code>) y convención de ramas para repos existentes o propone 3 nombres estándar Git + visibilidad + licencia para un repo nuevo.</td>
-                  <td><em>"Corré <code>hv_conectar_repos</code> sobre mis repos <code>back</code> y <code>front</code>."</em></td>
-                </tr>
-                <tr>
-                  <td><code>hv_proponer_arquitectura</code></td>
-                  <td>Detecta si el repo existe o es desde cero y propone 3 opciones rankeadas + #4 a medida (stack, BD, patrones y estructura de carpetas).</td>
-                  <td><em>"Usá <code>hv_proponer_arquitectura</code> para un MVP fullstack escalable a 50k usuarios."</em></td>
-                </tr>
-                <tr>
-                  <td><code>hv_proponer_qa</code></td>
-                  <td>Propone 3 alternativas rankeadas + #4 personalizada para Unit, API test, E2E UI, ubicación de carpeta y patrón (POM + DRY).</td>
-                  <td><em>"Ejecutá <code>hv_proponer_qa</code> analizando nuestro repo React + Express."</em></td>
-                </tr>
-                <tr>
-                  <td><code>hv_proponer_deploy</code></td>
-                  <td>Detecta infra existente vs greenfield, analiza opcionalmente el diff pre-release (env vars y migraciones BD), entrega smoke checks ejecutables, rollback código/datos y CI/CD con gate humano (nunca auto-deploya).</td>
-                  <td><em>"Corré <code>hv_proponer_deploy</code> sobre este diff pre-release para validar env vars, smoke checks y rollback."</em></td>
-                </tr>
-                <tr>
-                  <td><code>hv_proponer_skills</code></td>
-                  <td>Analiza tu stack y propone crear o mejorar Agent Skills (<code>SKILL.md</code>) con buenas prácticas oficiales.</td>
-                  <td><em>"Ejecutá <code>hv_proponer_skills</code> para TypeScript, Prisma y Playwright."</em></td>
-                </tr>
-                <tr>
-                  <td><code>hv_triage</code></td>
-                  <td>Diagnostica en modo solo lectura un bug o test caído (<code>bug_producto</code>, <code>test_fragil</code>, <code>ambiente_datos</code>, <code>regresion_contrato</code>).</td>
-                  <td><em>"Hacé <code>hv_triage</code> sobre este error 500 en <code>POST /checkout</code>."</em></td>
-                </tr>
-                <tr>
-                  <td><code>hv_analizar</code></td>
-                  <td>Analiza un requerimiento con Analista + Revisor solo lectura, detectando ambigüedades (<code>[PENDIENTE: P#]</code>) sin inventar supuestos.</td>
-                  <td><em>"Ejecutá <code>hv_analizar</code> sobre <code>requerimiento-cuotas.md</code> en lane <code>full</code>."</em></td>
-                </tr>
-                <tr>
-                  <td><code>hv_responder_negocio</code></td>
-                  <td>Responde automáticamente preguntas abiertas del análisis usando tu documentación de empresa sin alucinar reglas no documentadas.</td>
-                  <td><em>"Usá <code>hv_responder_negocio</code> para contestar P1..P4 según nuestras políticas."</em></td>
-                </tr>
-                <tr>
-                  <td><code>hv_planificar</code></td>
-                  <td>Genera el plan por checkpoints (<code>CP1..CPN</code>) y la Matriz de Criticidad y Pruebas validada por el revisor de plan.</td>
-                  <td><em>"Corré <code>hv_planificar</code> con el análisis aprobado y las respuestas P1..P4."</em></td>
-                </tr>
-                <tr>
-                  <td><code>hv_materializar</code></td>
-                  <td>Ejecuta el agente desarrollador senior para implementar un checkpoint/task respetando contratos, DRY y tests reales sin mocks vacíos.</td>
-                  <td><em>"Implementá <code>CP1</code> con <code>hv_materializar</code> respetando el contrato de la API."</em></td>
-                </tr>
-                <tr>
-                  <td><code>hv_auditar_checkpoint</code></td>
-                  <td>Ejecuta en paralelo 3 auditores solo lectura (tests, checkpoint, seguridad) + escáner determinístico de secretos (filtra lockfiles automáticamente) y devuelve SARIF 2.1.0.</td>
-                  <td><em>"Auditá el <code>git diff</code> de <code>CP1</code> con <code>hv_auditar_checkpoint</code> antes de commitear."</em></td>
-                </tr>
-                <tr>
-                  <td><code>hv_pr_check</code></td>
-                  <td>Audita cualquier Pull Request completo sin requerir <code>plan.json</code> (filtra lockfiles automáticamente), devolviendo veredicto, tabla Markdown y SARIF 2.1.0.</td>
-                  <td><em>"Corré <code>hv_pr_check</code> contra <code>origin/main</code> sobre esta rama."</em></td>
-                </tr>
-                <tr>
-                  <td><code>hv_entrega_pr</code></td>
-                  <td>Genera la descripción profesional del Pull Request y reporte para negocio: tabla <em>Esperado vs Observado</em>, changelog por checkpoint y plan de rollback (<code>git revert</code>).</td>
-                  <td><em>"Armá el cuerpo del PR y plan de rollback con <code>hv_entrega_pr</code>."</em></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="callout" style="margin-top:1.25rem;">
-            <strong>🤖 GitHub Action automática en cada PR (Teams &amp; Agencies):</strong> copiá nuestro workflow listo para usar (<a href="https://github.com/quality-vanguard-uy/hilvanor-docs/blob/main/examples/hilvanor-pr-check.yml" target="_blank" rel="noopener noreferrer" style="color:var(--amber);font-weight:600;"><code>examples/hilvanor-pr-check.yml</code> ↗</a>) en <code>.github/workflows/</code> para que Hilvanor audite cada Pull Request automáticamente, comente la tabla de los 3 revisores y suba <strong>SARIF 2.1.0</strong> a GitHub Code Scanning.
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="planes" class="section">
-      <div class="container">
-        <div class="section-head">
-          <span class="kicker">07 · Planes Simples (sin límite de usuarios)</span>
-          <h2>1 persona operando con el rigor de un squad completo</h2>
-          <p class="section-sub">Funciona directo en el chat de tu IDE a <strong>$0 de API key externa</strong>, o en modo <strong>BYOK opcional</strong> (Gemini, Claude, OpenAI) para CI/CD automático en GitHub Actions. Sin cobros por asiento.</p>
-        </div>
-
-        <div class="pricing-grid">
-          <article class="price-card">
-            <span class="price-badge">3 días gratis</span>
-            <h3>Trial</h3>
-            <div class="price-amount"><strong>USD 0</strong><span>/ 3 días</span></div>
-            <p class="price-desc">Probá todo el flujo de checkpoints y auditores en un requerimiento real sin tarjeta.</p>
-            <ul class="price-list">
-              <li>10 ejecuciones / día</li>
-              <li>Hasta 25 ejecuciones totales</li>
-              <li>Las 15 tools MCP + 16 agentes (ES / EN)</li>
-              <li>Upgrade a pago conservando la misma <code>QV_LICENSE_KEY</code></li>
-            </ul>
-            <button type="button" class="btn btn-ghost price-btn js-plan-trigger" data-plan="trial">Obtener Trial Gratis →</button>
-          </article>
-
-          <article class="price-card">
-            <span class="price-badge">Individual</span>
-            <h3>Solo</h3>
-            <div class="price-amount"><strong>USD 10</strong><span>/ mes</span></div>
-            <p class="price-desc">Ideal para QA Leads, freelancers y desarrolladores independientes.</p>
-            <ul class="price-list">
-              <li><strong>35</strong> ejecuciones / día · 500 / mes</li>
-              <li>IDE nativo ($0 API) o BYOK opcional</li>
-              <li>3 auditores solo lectura + escáner de secretos</li>
-              <li>5 días de gracia ante fallo de cobro</li>
-            </ul>
-            <button type="button" class="btn btn-ghost price-btn js-plan-trigger" data-plan="solo">Empezar Solo →</button>
-          </article>
-
-          <article class="price-card price-featured">
-            <span class="price-badge featured">Más elegido · 2–5 personas</span>
-            <h3>Team</h3>
-            <div class="price-amount"><strong>USD 39</strong><span>/ mes</span></div>
-            <p class="price-desc">Ideal para equipos de 2 a 5 personas de producto, desarrollo y QA sin cobro por asiento.</p>
-            <ul class="price-list">
-              <li><strong>120</strong> ejecuciones / día · 2.000 / mes</li>
-              <li><strong>Sin cobro por asiento</strong> · repos ilimitados</li>
-              <li>PR Check automático + SARIF en GitHub</li>
-              <li>5 días de gracia y reactivación en 1 clic</li>
-            </ul>
-            <button type="button" class="btn btn-primary price-btn js-plan-trigger" data-plan="team">Elegir Team →</button>
-          </article>
-
-          <article class="price-card">
-            <span class="price-badge">6–15 personas · Multi-cliente</span>
-            <h3>Agency / Enterprise</h3>
-            <div class="price-amount"><strong>USD 129</strong><span>/ mes</span></div>
-            <p class="price-desc">Ideal para equipos de 6 a 15 personas o software factories con múltiples clientes en paralelo.</p>
-            <ul class="price-list">
-              <li><strong>350</strong> ejecuciones / día · 6.000 / mes</li>
-              <li><strong>Ideal para 6–15 personas</strong> (20+ → Enterprise a medida)</li>
-              <li>Trackers: Jira, Linear, GitHub y Azure DevOps</li>
-              <li>Soporte prioritario y reglas a medida</li>
-            </ul>
-            <button type="button" class="btn btn-ghost price-btn js-plan-trigger" data-plan="agency">Activar Agency →</button>
-          </article>
-        </div>
-
-        <p style="text-align:center;margin-top:1.25rem;color:var(--muted,#94a3b8);font-size:0.95rem;">
-          ¿Ya tenés suscripción o trial y cerraste la pestaña sin guardar tu <code>QV_LICENSE_KEY</code>?
-          <button type="button" class="js-plan-trigger" data-plan="recover" style="background:none;border:none;color:var(--amber,#f59e0b);font-weight:600;cursor:pointer;text-decoration:underline;padding:0;margin-left:0.25rem;">Recuperar por email →</button>
-        </p>
-      </div>
-    </section>
-
-    <section class="cta-section">
-      <div class="container cta-box">
-        <div>
-          <span class="kicker">Quality Vanguard</span>
-          <h2>¿Querés llevar este nivel de gobierno y QA automatizado a tus repositorios?</h2>
-          <p>Implementamos flujos de ingeniería y testing asistido por IA adaptados a tu stack, tus contratos y tus equipos — con demostración en vivo sobre un requerimiento real.</p>
-        </div>
-        <div class="cta-actions">
-          <a href="https://www.linkedin.com/company/quality-vanguard-automation/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Contactar en LinkedIn ↗</a>
-          <span class="cta-note"><strong>Quality Vanguard</strong> · <a href="mailto:soporte@qualityvanguard.dev" style="color:var(--amber);text-decoration:none;">soporte@qualityvanguard.dev</a></span>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span><strong>Hilvanor</strong> · Quality Engineering &amp; Automated Testing Architecture</span>
-      <div style="display:flex;gap:1.25rem;align-items:center;flex-wrap:wrap;">
-        <a href="./terms.html" style="color:inherit;text-decoration:none;">Terms of Service</a>
-        <a href="./privacy.html" style="color:inherit;text-decoration:none;">Privacy Policy</a>
-        <a href="./refund.html" style="color:inherit;text-decoration:none;">Refund Policy</a>
-        <a href="mailto:soporte@qualityvanguard.dev" style="color:inherit;text-decoration:none;">soporte@qualityvanguard.dev</a>
-        <a href="https://www.linkedin.com/company/quality-vanguard-automation/" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">Quality Vanguard en LinkedIn ↗</a>
-      </div>
-    </div>
-  </footer>
-
-  <div id="self-service-modal" class="qv-modal" role="dialog" aria-modal="true" aria-labelledby="ss-title" hidden>
-    <div class="qv-modal-backdrop" data-close-modal></div>
-    <div class="qv-modal-card">
-      <button type="button" class="qv-modal-close" data-close-modal aria-label="Cerrar">×</button>
-      <span class="kicker" id="ss-kicker">Autoservicio Hilvanor</span>
-      <h3 id="ss-title">Empezá tu Trial Gratis (3 días)</h3>
-      <p id="ss-subtitle" class="ss-sub">Generá tu <code>QV_LICENSE_KEY</code> al instante sin tarjeta y conectala en VS Code, Cursor, Claude o Antigravity.</p>
-
-      <form id="ss-form" class="ss-form">
-        <input type="hidden" id="ss-plan" value="trial">
-        <label id="ss-name-wrap">
-          <span>Nombre o equipo</span>
-          <input type="text" id="ss-name" required placeholder="Ej. Quality Vanguard">
-        </label>
-        <label>
-          <span>Email corporativo o personal</span>
-          <input type="email" id="ss-email" required placeholder="tu@empresa.com">
-        </label>
-        <label id="ss-lang-wrap">
-          <span>Idioma preferido del MCP</span>
-          <select id="ss-lang">
-            <option value="es">Español (es)</option>
-            <option value="en">English (en)</option>
-            <option value="pt">Português (pt)</option>
-          </select>
-        </label>
-        <label id="ss-key-wrap" hidden>
-          <span>QV_LICENSE_KEY existente (opcional, para upgrade)</span>
-          <input type="text" id="ss-existing-key" placeholder="qv_trial_...">
-        </label>
-        <p id="ss-error" class="ss-error" hidden></p>
-        <button type="submit" id="ss-submit" class="btn btn-primary" style="width:100%;">Generar Trial ahora →</button>
-      </form>
-
-      <div id="ss-recover-ok" class="ss-result" hidden>
-        <p class="ss-ok" id="ss-recover-msg"><strong>✓ Solicitud procesada.</strong> Si existe una licencia asociada a ese email, te acabamos de enviar tu <code>QV_LICENSE_KEY</code>.</p>
-      </div>
-
-      <div id="ss-result" class="ss-result" hidden>
-        <p class="ss-ok"><strong>✓ ¡Licencia generada!</strong> Guardá tu <code>QV_LICENSE_KEY</code>:</p>
-        <div class="ss-key-box">
-          <code id="ss-key-out"></code>
-          <button type="button" id="ss-copy-key" class="btn btn-ghost">Copiar key</button>
-        </div>
-        <div class="ss-oneclick" id="ss-oneclick-wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin:0.85rem 0;">
-          <a id="ss-install-vscode" class="btn btn-primary" style="text-align:center;font-size:0.86rem;padding:0.65rem 0.8rem;" href="#">⚡ Instalar en VS Code</a>
-          <a id="ss-install-cursor" class="btn btn-ghost" style="text-align:center;font-size:0.86rem;padding:0.65rem 0.8rem;" href="#">⚡ Instalar en Cursor</a>
-        </div>
-        <p class="ss-sub" id="ss-manual-hint" style="margin-top:0.5rem;">O pegá esto manualmente en <code>.vscode/mcp.json</code>, Cursor, Claude Code o Antigravity (sin API key extra):</p>
-        <pre class="ss-code"><code id="ss-snippet"></code></pre>
-        <button type="button" id="ss-copy-snippet" class="btn btn-primary" style="width:100%;">Copiar configuración MCP</button>
       </div>
     </div>
   </div>
 
-  <script src="./app.js?v=5"></script>
-  <script src="./i18n.js?v=5"></script>
-  <script>
-    (function () {
-      var h = location.hostname;
-      if (location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1') return;
-      var payload = JSON.stringify({ site: 'hilvanor', path: location.pathname });
-      try {
-        if (navigator.sendBeacon) navigator.sendBeacon('https://mcp.qualityvanguard.dev/public/visit', payload);
-        else fetch('https://mcp.qualityvanguard.dev/public/visit', { method: 'POST', body: payload, keepalive: true }).catch(function () {});
-      } catch (e) {}
-    })();
-  </script>
+  <div class="metrics reveal">
+    <div class="metric"><strong>0</strong><span data-i18n="m1">commits sin aprobación humana</span></div>
+    <div class="metric"><strong>5</strong><span data-i18n="m2">auditores en modo solo lectura</span></div>
+    <div class="metric"><strong>100%</strong><span data-i18n="m3">agnóstico de proveedor: Claude, Gemini, OpenAI, CLI</span></div>
+  </div>
+</header>
+
+<section id="problema">
+  <div class="wrap">
+    <div class="kicker reveal" data-i18n="probKicker">01 · El problema real</div>
+    <h2 class="reveal" style="max-width:22ch" data-i18n="probTitle">La IA no rompe producción por escribir lento.</h2>
+    <p class="sub reveal" data-i18n="probSub">Lo hace por escribir rápido sin controles de ingeniería.</p>
+    <div class="bento">
+      <article class="card c3 reveal"><div class="tag">01</div><h3 data-i18n="p1T">Supuestos ocultos</h3><p data-i18n="p1D">Ante un ticket ambiguo, completa huecos inventando reglas de negocio.</p></article>
+      <article class="card c3 reveal"><div class="tag">02</div><h3 data-i18n="p2T">Alucinaciones en el diff</h3><p data-i18n="p2D">Endpoints inexistentes, JSON desalineado, columnas SQL inventadas.</p></article>
+      <article class="card c3 reveal"><div class="tag">03</div><h3 data-i18n="p3T">Cobertura aparente</h3><p data-i18n="p3D">Suites verdes que solo validan mocks, o E2E frágiles con sleeps.</p></article>
+      <article class="card c3 reveal"><div class="tag">04</div><h3 data-i18n="p4T">Cero trazabilidad</h3><p data-i18n="p4D">Sin evidencia de qué se pidió, qué se probó y cómo revertir.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="flujo" style="padding-top:var(--s7)">
+  <div class="wrap">
+    <div class="kicker reveal" data-i18n="flowKicker">02 · Arquitectura del flujo</div>
+    <h2 class="reveal" data-i18n="flowTitle">De un requerimiento ambiguo a un PR con evidencia auditable.</h2>
+    <p class="sub reveal" data-i18n-html="flowSub">4 lanes de ejecución — <code>full</code>, <code>quick</code>, <code>hotfix</code> y <code>bug</code> — adaptan el rigor al riesgo de cada cambio.</p>
+
+    <div class="life reveal">
+      <div class="steps" role="tablist">
+        <button class="step" role="tab" aria-selected="true"><span class="n">01 · Triage</span><b data-i18n="st1">Diagnóstico</b></button>
+        <button class="step" role="tab" aria-selected="false"><span class="n">02 · Gate 1</span><b data-i18n="st2">Análisis</b></button>
+        <button class="step" role="tab" aria-selected="false"><span class="n">03 · Gate 2</span><b data-i18n="st3">Plan + Matriz QA</b></button>
+        <button class="step" role="tab" aria-selected="false"><span class="n">04</span><b data-i18n="st4">Ejecución</b></button>
+        <button class="step" role="tab" aria-selected="false"><span class="n">05 · Quality gate</span><b data-i18n="st5">3 Auditores</b></button>
+        <button class="step" role="tab" aria-selected="false"><span class="n">06 · Gate 3</span><b data-i18n="st6">Commit y PR</b></button>
+      </div>
+      <div class="panel on"><div><h3 data-i18n="pn1T">Diagnóstico en solo lectura.</h3><p data-i18n-html="pn1D">Clasifica un fallo como <code>bug_producto</code>, <code>test_fragil</code>, <code>ambiente_datos</code> o <code>regresion_contrato</code> y define el test de regresión antes de tocar código.</p><div class="chips"><span class="chip">hv_triage</span><span class="chip">lane bug</span></div></div><div class="code"><span class="c">// clasificación</span><br>{ <span class="k">"tipo"</span>: <span class="s">"regresion_contrato"</span>,<br>&nbsp;&nbsp;<span class="k">"test_de_regresion"</span>: <span class="s">"definido"</span> }</div></div>
+      <div class="panel"><div><h3 data-i18n="pn2T">Análisis sin supuestos.</h3><p data-i18n-html="pn2D">Marca cada dato faltante como <code>[PENDIENTE: P#]</code>, separa preguntas para Cliente/Negocio vs. Equipo Técnico, prioriza <code>BLOQUEANTE</code> y exige caso por defecto en condicionales.</p><div class="chips"><span class="chip">hv_analizar</span><span class="chip">Gate humano 1</span></div></div><div class="code"><span class="k">[PENDIENTE: P1]</span> ¿Moneda de las cuotas?<br><span class="k">[PENDIENTE: P2]</span> <span class="s">BLOQUEANTE</span> regla de redondeo<br><span class="c">// preguntas: 2 negocio · 1 técnica</span></div></div>
+      <div class="panel"><div><h3 data-i18n="pn3T">Plan por checkpoints.</h3><p data-i18n-html="pn3D">Genera <code>PLAN.md</code> y <code>PROGRESS.md</code> (ignorados en git) con contratos API/JSON explícitos y la matriz de criticidad que define qué va a unit, api-test, e2e o manual.</p><div class="chips"><span class="chip">hv_planificar</span><span class="chip">Gate humano 2</span></div></div><div class="code"><span class="s">✔</span> CP1 modelo y migración<br><span class="k">▸</span> CP2 endpoint /checkout<br>&nbsp;&nbsp;CP3 contrato front/back<br>&nbsp;&nbsp;CP4 e2e happy path</div></div>
+      <div class="panel"><div><h3 data-i18n="pn4T">Un checkpoint a la vez.</h3><p data-i18n-html="pn4D">Implementa leyendo archivos reales del repo, ejecuta las suites de cada servicio y registra cada intento, fix y evidencia cruda en <code>PROGRESS.md</code> y <code>EVIDENCIA.md</code>.</p><div class="chips"><span class="chip">hv_materializar</span><span class="chip">archivosRepo</span></div></div><div class="code">internal/api/checkout.go<br>internal/api/checkout_test.go<br><span class="s">48 pruebas · 0 fallos</span></div></div>
+      <div class="panel"><div><h3 data-i18n="pn5T">Tres auditores antes del commit.</h3><p data-i18n-html="pn5D"><code>auditor-tests</code>, <code>revisor-checkpoint</code> y <code>revisor-seguridad</code> auditan el diff real junto al escáner determinístico de secretos. Un hallazgo <code>critical</code> o <code>high</code> bloquea automáticamente.</p><div class="chips"><span class="chip">hv_auditar_checkpoint</span><span class="chip">quórum 2/3</span></div></div><div class="code"><span class="c">// veredicto</span><br>tests: <span class="s">ok</span><br>checkpoint: <span class="s">1 advertencia</span><br>seguridad: <span class="s">ok · SARIF 2.1.0</span></div></div>
+      <div class="panel"><div><h3 data-i18n="pn6T">Aprobación, rollback y PR.</h3><p data-i18n-html="pn6D">El humano aprueba, se commitea en Conventional Commits limpio, se guarda el SHA completo para <code>git revert</code> y se generan <code>PR.md</code> + <code>reporte.md</code>.</p><div class="chips"><span class="chip">hv_entrega_pr</span><span class="chip">Gate humano 3</span></div></div><div class="code">feat(checkout): cuotas sin interés<br><span class="k">SHA</span> guardado para revert<br><span class="s">PR.md · reporte.md ✓</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="cobertura" style="padding-top:0">
+  <div class="wrap">
+    <div class="kicker reveal" data-i18n="covKicker">Cobertura full-stack del SDLC</div>
+    <h2 class="reveal" data-i18n="covTitle">Mucho más que QA.</h2>
+    <div class="bento">
+      <article class="card c3 reveal"><div class="tag">BACK</div><h3 data-i18n="cov1T">Backend y APIs</h3><p data-i18n="cov1D">Arquitectura por capas y DRY, endpoints tipados y contratos HTTP/JSON verificados entre servicios.</p></article>
+      <article class="card c3 reveal"><div class="tag">FRONT</div><h3 data-i18n="cov2T">Frontend y contratos UI</h3><p data-i18n="cov2D">Pantallas alineadas al backend, sin lógica de negocio duplicada y pruebas cruzadas back + front con healthcheck.</p></article>
+      <article class="card c3 reveal"><div class="tag">DB</div><h3 data-i18n="cov3T">Datos y esquemas</h3><p data-i18n="cov3D">Motor, modelado y migraciones (Postgres, MySQL, SQLite, Prisma). Bloquea columnas y variables inventadas.</p></article>
+      <article class="card c3 reveal"><div class="tag">OPS</div><h3 data-i18n="cov4T">Docker, Jira y deploy</h3><p data-i18n="cov4D">Tasks en Jira, Linear, GitHub o Azure; plan de CI/CD, smoke checks y rollback con gate humano.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="matriz" style="padding-top:var(--s7)">
+  <div class="wrap">
+    <div class="kicker reveal" data-i18n="matKicker">03 · Criterio senior de QA</div>
+    <h2 class="reveal" data-i18n="matTitle">No todo es automatizable. Lo crítico es innegociable.</h2>
+    <p class="sub reveal" data-i18n="matSub">Hilvanor clasifica cada criterio de aceptación antes de decidir qué suite construir. Señales de flujo crítico: impacto económico, seguridad y cumplimiento, integridad de datos y core journey.</p>
+    <div class="table-wrap reveal">
+      <table>
+        <thead><tr><th data-i18n="th1">Criticidad</th><th data-i18n="th2">Automatizable</th><th data-i18n="th3">Suite exigida por Hilvanor</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Criticidad"><span class="pill crit" data-i18n="plCrit1">Crítico</span></td><td data-label="Automatizable"><span class="pill yes" data-i18n="plYes1">Sí</span></td><td data-label="Suite exigida" data-i18n-html="tb1"><b>Obligatorio:</b> <code>unit</code> + <code>api-test</code> (contrato y negativos) + <code>e2e</code> (happy path)</td></tr>
+          <tr><td data-label="Criticidad"><span class="pill crit" data-i18n="plCrit2">Crítico</span></td><td data-label="Automatizable"><span class="pill part" data-i18n="plPart">Parcial</span></td><td data-label="Suite exigida" data-i18n-html="tb2"><code>unit</code> + <code>api-test</code> en frontera propia + caso <code>manual</code> documentado</td></tr>
+          <tr><td data-label="Criticidad"><span class="pill crit" data-i18n="plCrit3">Crítico</span></td><td data-label="Automatizable"><span class="pill no">No</span></td><td data-label="Suite exigida" data-i18n-html="tb3"><b>Sin E2E frágil.</b> Verificación <code>manual</code> con evidencia explícita</td></tr>
+          <tr><td data-label="Criticidad"><span class="pill med" data-i18n="plMed">Medio</span></td><td data-label="Automatizable"><span class="pill yes" data-i18n="plYes2">Sí</span></td><td data-label="Suite exigida" data-i18n-html="tb4"><code>unit</code> + <code>api-test</code> si hay contrato HTTP; sin E2E salvo interacción visual</td></tr>
+          <tr><td data-label="Criticidad"><span class="pill no" data-i18n="plLow">Bajo</span></td><td data-label="Automatizable" data-i18n="plAny">Cualquiera</td><td data-label="Suite exigida" data-i18n-html="tb5"><code>unit</code> si hay lógica, o <code>manual</code> con justificación</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="auditores" style="padding-top:var(--s7)">
+  <div class="wrap">
+    <div class="kicker reveal" data-i18n="revKicker">04 · Separación de poderes</div>
+    <h2 class="reveal" data-i18n="revTitle">Auditores que no corrigen, no implementan, no commitean.</h2>
+    <p class="sub reveal" data-i18n="revSub">Con el modelo de máximo razonamiento de cada proveedor, para auditar sin sesgo de autor.</p>
+    <div class="bento">
+      <article class="card c4 reveal"><div class="tag" data-i18n="rv1S">Etapa · Análisis</div><h3 data-i18n="rv1T">Revisor de Análisis</h3><p data-i18n-html="rv1D">Bloquea criterios vagos sin <code>[PENDIENTE]</code>, supuestos inventados y exclusiones unilaterales de alcance.</p></article>
+      <article class="card c4 reveal"><div class="tag" data-i18n="rv2S">Etapa · Plan</div><h3 data-i18n="rv2T">Revisor de Plan</h3><p data-i18n-html="rv2D">Valida la matriz de pruebas, la coherencia de contratos entre repos y los archivos de <code>git ls-files</code>.</p></article>
+      <article class="card c4 reveal"><div class="tag">Checkpoint · Gate</div><h3 data-i18n="rv3T">Auditor de Tests</h3><p data-i18n-html="rv3D">Detecta tests tautológicos, falta de casos negativos, <code>waitForTimeout</code>, selectores frágiles y <code>.skip</code>.</p></article>
+      <article class="card c4 reveal"><div class="tag">Checkpoint · Gate</div><h3 data-i18n="rv4T">Revisor de Checkpoint</h3><p data-i18n-html="rv4D">Contrasta el diff completo contra <code>PLAN.md</code> y el repo real para bloquear lo que no tiene respaldo.</p></article>
+      <article class="card c4 reveal"><div class="tag">Checkpoint · Gate</div><h3 data-i18n="rv5T">Revisor de Seguridad</h3><p data-i18n="rv5D">Secretos hardcodeados, inyección SQL/comandos, XSS y exposición de PII en logs o respuestas.</p></article>
+      <article class="card c4 accent reveal"><div class="tag" data-i18n="rv6S">Diagnóstico</div><h3 data-i18n="rv6T">Especialista de Triage</h3><p data-i18n="rv6D">Clasifica el fallo antes de abrir un fix.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="uso" style="padding-top:var(--s7)">
+  <div class="wrap">
+    <div class="kicker reveal" data-i18n="useKicker">05 · Cómo se usa</div>
+    <h2 class="reveal" data-i18n="useTitle">Conectalo en 60 segundos.</h2>
+    <p class="sub reveal" data-i18n="useSub">Sin API key en tu IDE, o con tu propia key (BYOK: Gemini, Anthropic u OpenAI). Tu key y tu código viajan cifrados y nunca se guardan.</p>
+    <div class="setup reveal">
+      <div>
+        <div class="code-head"><h4 data-i18n="useH1">1 · Sin API key (recomendado) · VS Code / Cursor / Antigravity</h4><button type="button" class="copy-btn" data-copy="#cmd-ide">Copiar</button></div>
+        <div class="code" id="cmd-ide">{
+  <span class="k">"servers"</span>: {
+    <span class="k">"hilvanor"</span>: {
+      <span class="k">"type"</span>: <span class="s">"http"</span>,
+      <span class="k">"url"</span>: <span class="s">"https://mcp.qualityvanguard.dev/mcp"</span>,
+      <span class="k">"headers"</span>: {
+        <span class="k">"X-QV-License-Key"</span>: <span class="s">"&lt;TU_QV_LICENSE_KEY&gt;"</span>,
+        <span class="k">"X-HV-Lang"</span>: <span class="s">"es"</span>
+      }
+    }
+  }
+}</div>
+      </div>
+      <div>
+        <div class="code-head"><h4 data-i18n="useH2">2 · Claude Code o BYOK (CI/CD en GitHub Actions)</h4><button type="button" class="copy-btn" data-copy="#cmd-cli">Copiar</button></div>
+        <div class="code" id="cmd-cli">claude mcp add --transport http hilvanor https://mcp.qualityvanguard.dev/mcp \
+  --header <span class="s">"X-QV-License-Key: &lt;TU_QV_LICENSE_KEY&gt;"</span> \
+  --header <span class="s">"X-HV-Lang: es"</span>
+
+<span class="c"># Para BYOK opcional agregá:</span>
+<span class="c"># "X-LLM-Provider": "gemini" | "anthropic" | "openai"</span>
+<span class="c"># "X-LLM-Key": "&lt;TU_API_KEY&gt;"</span></div>
+      </div>
+    </div>
+    <p class="fine reveal" style="margin-top:var(--s5)" data-i18n-html="useGhHint">🤖 <strong>GitHub Action automática en cada PR:</strong> copiá <a href="https://github.com/quality-vanguard-uy/hilvanor-docs/blob/main/examples/hilvanor-pr-check.yml" target="_blank" rel="noopener noreferrer" style="color:var(--primary);text-decoration:underline"><code>examples/hilvanor-pr-check.yml</code> ↗</a> en <code>.github/workflows/</code> para comentar los 3 auditores y publicar <strong>SARIF 2.1.0</strong> en GitHub Code Scanning.</p>
+  </div>
+</section>
+
+<section id="planes" style="padding-top:var(--s7)">
+  <div class="wrap">
+    <div class="kicker reveal" data-i18n="plnKicker">06 · Planes simples</div>
+    <h2 class="reveal" data-i18n="plnTitle">Sin límite de usuarios.</h2>
+    <p class="sub reveal" data-i18n-html="plnSub">En el chat de tu IDE a <strong style="color:var(--on-surface)">$0 de API key externa</strong>, o con BYOK opcional para CI/CD automático en GitHub Actions.</p>
+    <div class="pricing">
+      <article class="plan reveal">
+        <h3>Trial</h3>
+        <div class="price">$0<small data-i18n="prDays"> · 3 días</small></div>
+        <ul>
+          <li data-i18n="tr1">Sin tarjeta · activación instantánea</li>
+          <li data-i18n="tr2">20 ejecuciones/día · 40 totales</li>
+          <li data-i18n="tr3">15 herramientas MCP + 16 agentes</li>
+          <li data-i18n="tr4">3 auditores solo lectura + SARIF</li>
+        </ul>
+        <button type="button" class="btn btn-ghost js-plan-trigger" data-plan="trial" data-i18n="trBtn">Obtener Trial gratis →</button>
+      </article>
+      <article class="plan reveal">
+        <h3>Solo</h3>
+        <div class="price">$10<small data-i18n="prMo1">/mes</small></div>
+        <ul>
+          <li data-i18n="so1">50 ejecuciones/día · 750/mes</li>
+          <li data-i18n="so2">IDE nativo ($0 API) o BYOK</li>
+          <li data-i18n="so3">3 auditores + escáner de secretos</li>
+          <li data-i18n="so4">5 días de gracia ante fallo de cobro</li>
+        </ul>
+        <button type="button" class="btn btn-ghost js-plan-trigger" data-plan="solo" data-i18n="soBtn">Empezar Solo →</button>
+      </article>
+      <article class="plan hot reveal">
+        <span class="ribbon" data-i18n="tmRib">MÁS ELEGIDO</span>
+        <h3>Team</h3>
+        <div class="price">$39<small data-i18n="prMo2">/mes</small></div>
+        <ul>
+          <li data-i18n="tm1">300 ejecuciones/día · 5.000/mes</li>
+          <li data-i18n="tm2">Sin cobro por asiento · repos ilimitados</li>
+          <li data-i18n="tm3">GitHub Action en cada PR + SARIF</li>
+          <li data-i18n="tm4">Ideal para squads de 2 a 5 personas</li>
+        </ul>
+        <button type="button" class="btn btn-primary js-plan-trigger" data-plan="team" data-i18n="tmBtn">Elegir Team →</button>
+      </article>
+      <article class="plan reveal">
+        <h3>Agency</h3>
+        <div class="price">$129<small data-i18n="prMo3">/mes</small></div>
+        <ul>
+          <li data-i18n="ag1">1.000 ejecuciones/día · 18.000/mes</li>
+          <li data-i18n="ag2">Consultoras y software factories (6–15+)</li>
+          <li data-i18n="ag3">Jira, Linear, GitHub y Azure DevOps</li>
+          <li data-i18n="ag4">Múltiples clientes y soporte prioritario</li>
+        </ul>
+        <button type="button" class="btn btn-ghost js-plan-trigger" data-plan="agency" data-i18n="agBtn">Activar Agency →</button>
+      </article>
+    </div>
+    <p class="fine reveal" style="text-align:center;margin-top:var(--s5)">
+      <span data-i18n-html="recPrompt">¿Perdiste tu <code>QV_LICENSE_KEY</code>?</span>
+      <button type="button" class="link-btn js-plan-trigger" data-plan="recover" data-i18n="recBtn">Recuperar por email →</button>
+    </p>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="final reveal">
+      <h2 data-i18n="finTitle">Que tu próximo PR tenga tres pares de ojos.</h2>
+      <p data-i18n="finSub">Probá Hilvanor 3 días, sin tarjeta, sobre un flujo real de tu repo.</p>
+      <button type="button" class="btn js-plan-trigger" data-plan="trial"><span data-i18n="finBtn">Empezar el Trial gratis</span> <span class="arr">→</span></button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span><strong>Hilvanor</strong> by <a href="https://qualityvanguard.dev/" style="color:var(--primary)">Quality Vanguard</a></span>
+    <span class="foot-links"><a href="https://qualityvanguard.dev/">Quality Vanguard</a> · <a href="https://glama.ai/mcp/connectors/io.github.quality-vanguard-uy/hilvanor" target="_blank" rel="noopener noreferrer">Glama MCP</a> · <a href="./terms.html">Terms</a> · <a href="./privacy.html">Privacy</a> · <a href="./refund.html">Refunds</a> · <a href="mailto:soporte@qualityvanguard.dev">soporte@qualityvanguard.dev</a></span>
+  </div>
+</footer>
+
+<div id="self-service-modal" class="qv-modal" role="dialog" aria-modal="true" aria-labelledby="ss-title" hidden>
+  <div class="qv-modal-backdrop" data-close-modal></div>
+  <div class="qv-modal-card">
+    <button type="button" class="qv-modal-close" data-close-modal aria-label="Cerrar">×</button>
+    <span class="kicker" id="ss-kicker">Autoservicio Hilvanor</span>
+    <h3 id="ss-title">Empezá tu Trial Gratis (3 días)</h3>
+    <p id="ss-subtitle" class="ss-sub">Generá tu <code>QV_LICENSE_KEY</code> al instante sin tarjeta y conectala en VS Code, Cursor, Claude o Antigravity.</p>
+
+    <form id="ss-form" class="ss-form">
+      <input type="hidden" id="ss-plan" value="trial">
+      <label id="ss-name-wrap">
+        <span data-i18n="ssNameLbl">Nombre o equipo</span>
+        <input type="text" id="ss-name" required placeholder="Ej. Quality Vanguard">
+      </label>
+      <label>
+        <span data-i18n="ssEmailLbl">Email corporativo o personal</span>
+        <input type="email" id="ss-email" required placeholder="tu@empresa.com">
+      </label>
+      <label id="ss-lang-wrap">
+        <span data-i18n="ssLangLbl">Idioma preferido del MCP</span>
+        <select id="ss-lang">
+          <option value="es">Español (es)</option>
+          <option value="en">English (en)</option>
+          <option value="pt">Português (pt)</option>
+        </select>
+      </label>
+      <label id="ss-key-wrap" hidden>
+        <span data-i18n="ssKeyLbl">QV_LICENSE_KEY existente (opcional, para upgrade)</span>
+        <input type="text" id="ss-existing-key" placeholder="qv_trial_...">
+      </label>
+      <p id="ss-error" class="ss-error" hidden></p>
+      <button type="submit" id="ss-submit" class="btn btn-primary" style="width:100%;justify-content:center">Generar Trial ahora →</button>
+    </form>
+
+    <div id="ss-recover-ok" class="ss-result" hidden>
+      <p class="ss-ok" id="ss-recover-msg"><strong>✓ Solicitud procesada.</strong> Si existe una licencia asociada a ese email, te acabamos de enviar tu <code>QV_LICENSE_KEY</code>.</p>
+    </div>
+
+    <div id="ss-result" class="ss-result" hidden>
+      <p class="ss-ok"><strong>✓ ¡Licencia generada!</strong> Guardá tu <code>QV_LICENSE_KEY</code>:</p>
+      <div class="ss-key-box">
+        <code id="ss-key-out"></code>
+        <button type="button" id="ss-copy-key" class="btn btn-ghost sm">Copiar key</button>
+      </div>
+      <div class="ss-oneclick" id="ss-oneclick-wrap">
+        <a id="ss-install-vscode" class="btn btn-primary sm" href="#" data-i18n="ssVsCode">⚡ Instalar en VS Code</a>
+        <a id="ss-install-cursor" class="btn btn-ghost sm" href="#" data-i18n="ssCursor">⚡ Instalar en Cursor</a>
+      </div>
+      <p class="ss-sub" id="ss-manual-hint" data-i18n-html="ssHint">O pegá esto manualmente en <code>.vscode/mcp.json</code>, Cursor, Claude Code o Antigravity (sin API key extra):</p>
+      <pre class="ss-code"><code id="ss-snippet"></code></pre>
+      <button type="button" id="ss-copy-snippet" class="btn btn-primary" style="width:100%;justify-content:center" data-i18n="ssCopyCfg">Copiar configuración MCP</button>
+    </div>
+  </div>
+</div>
+
+<script src="./app.js?v=6"></script>
+<script src="./i18n.js?v=6"></script>
 </body>
 </html>
